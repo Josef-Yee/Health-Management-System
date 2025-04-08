@@ -1,0 +1,45 @@
+public class Patient {
+
+    private String name, address, phoneNumber, gender, diagnosis;
+    private int age, id;
+
+    public Patient(String name, int age, String gender, String address, String phoneNumber, String diagnosis, int id) {
+        this.name = name;
+        this.address = address;
+        this.gender = gender;
+        this.age = age;
+        this.phoneNumber = phoneNumber;
+        this.diagnosis = diagnosis;
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public String getGender() {
+        return gender;
+    }
+
+    public int getAge() {
+        return age;
+    }
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+    public int getId() {
+        return id;
+    }
+    public String getDiagnosis() {
+        return diagnosis;
+    }
+
+    @Override
+    public String toString() {
+        return name + "\t\t" + address + "\t\t" + gender + "\t\t" + age + "\t\t" + phoneNumber + "\t\t" + diagnosis + "\t\t" + id;
+    }
+}
