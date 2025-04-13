@@ -1,4 +1,4 @@
-/**
+package Data; /**
  * CPSC 233 Final Project Demo 1
  * @author Josef Yee, Anneth Maziku, Revathi Mudimela
  * @email josef.yee@ucalgary.ca, anneth.maziku@ucalgary.ca, revathi.mudimela@ucalgary.ca
@@ -26,7 +26,7 @@ public class Menu {
         options.add("Patients: ");
         options.add("Doctors: ");
         options.add("Manage Appointments: ");
-        options.add("Billing: ");
+        options.add("Data.Billing: ");
         options.add("Hospital Staff: ");
         options.add("Save Details: ");
     }
@@ -451,11 +451,11 @@ public class Menu {
         //Make sure an option is choses from the menu
         while (true) {
             //Prints out different options and takes user input to decide which option.
-            System.out.println("\nAppointment Management");
-            System.out.println("1. Book Appointment");
-            System.out.println("2. View Appointment");
+            System.out.println("\nData.Appointment Management");
+            System.out.println("1. Book Data.Appointment");
+            System.out.println("2. View Data.Appointment");
             System.out.println("3. View Appointments");
-            System.out.println("4. Cancel Appointment");
+            System.out.println("4. Cancel Data.Appointment");
             System.out.println("5. Back to Main Menu");
             System.out.print("Choose an option: ");
 
@@ -488,7 +488,7 @@ public class Menu {
             return;
         }
 
-        System.out.print("Enter Appointment Date/Time: ");
+        System.out.print("Enter Data.Appointment Date/Time: ");
         String datetime = scanner.nextLine();
 
 // Check for time conflict
@@ -501,21 +501,21 @@ public class Menu {
 
         Appointment appointment = new Appointment(Data.appointmentIdCounter, doctorId, name, datetime);
         Data.storeAppointment(appointment);
-        System.out.println("Appointment booked with ID: " + Data.appointmentIdCounter++);
+        System.out.println("Data.Appointment booked with ID: " + Data.appointmentIdCounter++);
         //The AppointmentIdCounter is increased to avoid appointments having the same Id.
     }
     private static void viewAppointment() {
-        System.out.print("Enter Appointment ID to view: ");
+        System.out.print("Enter Data.Appointment ID to view: ");
         int id = scanner.nextInt();
         scanner.nextLine(); // clear newline just in case
 
         Appointment appointment = Data.getAppointment(id); // assumes you have this method
 
         if (appointment != null) {
-            System.out.println("Appointment Details:");
+            System.out.println("Data.Appointment Details:");
             System.out.println(appointment);
         } else {
-            System.out.println("Appointment with ID " + id + " not found.");
+            System.out.println("Data.Appointment with ID " + id + " not found.");
         }
     }
 
@@ -533,14 +533,14 @@ public class Menu {
 
     //Cancels an appointment by its unique ID.
     private static void cancelAppointment() {
-        System.out.print("Enter Appointment ID to cancel: ");
+        System.out.print("Enter Data.Appointment ID to cancel: ");
         int id = scanner.nextInt();
         scanner.nextLine();
 
         if (Data.removeAppointment(id)) {
-            System.out.println("Appointment cancelled.");
+            System.out.println("Data.Appointment cancelled.");
         } else {
-            System.out.println("Appointment ID not found.");
+            System.out.println("Data.Appointment ID not found.");
         }
     }
 

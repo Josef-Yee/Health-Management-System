@@ -1,3 +1,5 @@
+package Data;
+
 import java.io.*;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -36,7 +38,7 @@ public class Data {
     public static boolean paidBilling(int id){
         return getBilling(id).billPaid();
     }
-    //stores new Billing object inside of an arraylist and then puts that object inside a HashMap with a its corresponding id
+    //stores new Data.Billing object inside of an arraylist and then puts that object inside a HashMap with a its corresponding id
     public static boolean storeNewBill(int id, double ammount, boolean success){
         Billing billing = new Billing(id, ammount, success);
         //checks if the Bill exists, if it doesnt, create a new bill, if it does, replaces the information of the bill with that id
@@ -92,7 +94,7 @@ public class Data {
             return false;
         }
     }
-    //stores Appointment object into a HashMap with the id given
+    //stores Data.Appointment object into a HashMap with the id given
     public static void storeAppointment(Appointment a) {
         appointments.put(a.getAppointmentId(), a);
     }

@@ -1,3 +1,5 @@
+package Data;
+
 public class Inventory {
 
     private String medicine;

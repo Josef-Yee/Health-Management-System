@@ -1,3 +1,5 @@
+package Data;
+
 public class Staff implements Comparable<Staff> {
 
     private String name, role;

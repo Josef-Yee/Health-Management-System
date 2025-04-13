@@ -1,4 +1,6 @@
-public class Doctor extends Staff  {
+package Data;
+
+public class Doctor extends Staff {
     private String specialization;
 
     public Doctor(Staff staff, String specialization) {

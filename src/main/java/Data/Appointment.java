@@ -1,3 +1,7 @@
+package Data;
+
+;
+
 public class Appointment {
     private final int appointmentId;
     private final int doctorId;
@@ -29,7 +33,7 @@ public class Appointment {
 
     @Override
     public String toString() {
-        return "Appointment ID: " + appointmentId +
+        return "Data.Appointment ID: " + appointmentId +
                 ", Patient: " + patientName +
                 ", Doctor ID: " + doctorId +
                 ", Date/Time: " + dateTime;

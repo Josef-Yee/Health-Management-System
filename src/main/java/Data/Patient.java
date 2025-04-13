@@ -1,3 +1,5 @@
+package Data;
+
 public class Patient {
 
     private String name, address, phoneNumber, gender, diagnosis;
