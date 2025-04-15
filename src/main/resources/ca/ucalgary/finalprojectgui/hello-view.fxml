@@ -6,11 +6,16 @@
 <?import javafx.scene.control.Menu?>
 <?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.RadioButton?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
@@ -21,12 +26,12 @@
                 <items>
                     <MenuItem text="Load" />
                     <MenuItem text="Save" />
-                    <MenuItem text="Exit" />
+                    <MenuItem onAction="#exitApp" text="Exit" />
                 </items>
             </Menu>
             <Menu text="Help">
                 <items>
-                    <MenuItem text="About" />
+                    <MenuItem onAction="#aboutPopup" text="About" />
                 </items>
             </Menu>
         </menus>
@@ -38,8 +43,7 @@
             <Button maxWidth="Infinity" onAction="#showPatientsPanel" text="Patients" HBox.hgrow="ALWAYS" />
             <Button maxWidth="Infinity" onAction="#showDoctorsPanel" text="Doctors" HBox.hgrow="ALWAYS" />
             <Button maxWidth="Infinity" onAction="#showAppointmentsPanel" text="Manage Appointments" HBox.hgrow="ALWAYS" />
-            <Button maxWidth="Infinity" onAction="#showHospitalStaffPanel" text="Hospital Staff" HBox.hgrow="ALWAYS" />
-            <Button maxWidth="Infinity" onAction="#showBillingPanel" text="Billing" HBox.hgrow="ALWAYS" />
+            <Button maxWidth="Infinity" onAction="#showBillingPanel" text="Billing Hospital Staff" HBox.hgrow="ALWAYS" />
         </children>
     </HBox>
     <VBox prefHeight="428.0" prefWidth="1000.0" spacing="5.0" VBox.vgrow="ALWAYS">
@@ -48,99 +52,102 @@
             <StackPane fx:id="controlPanelStack" prefWidth="180.0">
                 <AnchorPane fx:id="patientControls" visible="false">
                     <VBox spacing="10.0">
-                        <Button prefHeight="25.0" prefWidth="109.0" text="Add Patient" />
-                        <Button prefHeight="25.0" prefWidth="109.0" text="View Patients" />
-                        <Button prefHeight="25.0" prefWidth="109.0" text="Remove Patient" />
-
+                        <Button text="Add Patient" />
+                        <Button text="View Patient" />
+                        <Button text="Remove Patient" />
                     </VBox>
                 </AnchorPane>
                 <AnchorPane fx:id="pharmacyControls" visible="false">
                     <VBox spacing="10.0">
-                        <Button prefHeight="25.0" prefWidth="112.0" text="Add Medicine" />
-                        <Button prefHeight="25.0" prefWidth="112.0" text="Check Stock" />
-                        <Button prefHeight="25.0" prefWidth="113.0" text="Issue Prescription" />
+                        <Button text="Add Medicine" />
+                        <Button text="Check Stock" />
+                        <Button text="Issue Prescription" />
                     </VBox>
                 </AnchorPane>
                 <AnchorPane fx:id="doctorControls" visible="false">
                     <VBox spacing="10.0">
-                        <Button onAction="#handleAddDoctor" prefHeight="25.0" prefWidth="102.0" text="Add Doctor" />
-                        <Button onAction="#handleViewAllDoctors" prefHeight="25.0" prefWidth="103.0" text="View Doctors" />
-                        <Button onAction="#handleRemoveDoctor" prefHeight="25.0" prefWidth="105.0" text="Remove Doctor" />
+                        <Button text="Add Doctor" />
+                        <Button text="View Doctors" />
+                        <Button text="Schedule Shifts" />
                     </VBox>
                 </AnchorPane>
                 <AnchorPane fx:id="appointmentControls" visible="false">
                     <VBox spacing="10.0">
                         <Button text="Schedule Appointment" />
-                        <Button prefHeight="25.0" prefWidth="139.0" text="Cancel Appointment" />
-                    </VBox>
-                </AnchorPane>
-                <AnchorPane fx:id="StaffControls" visible="false">
-                    <VBox spacing="10.0">
-                        <Button onAction="#handleAddStaff" prefHeight="25.0" prefWidth="128.0" text="Add Staff" />
-                        <Button onAction="#handleViewAllStaff" prefHeight="25.0" prefWidth="129.0" text="View Staff Members" />
-                        <Button onAction="#handleRemoveStaff" prefHeight="25.0" prefWidth="129.0" text="Remove Staff" />
+                        <Button text="Cancel Appointment" />
                     </VBox>
                 </AnchorPane>
                 <AnchorPane fx:id="billingControls" visible="false">
                     <VBox spacing="10.0">
-                        <Button prefHeight="25.0" prefWidth="105.0" text="Add Bill" />
-                        <Button text="Generate Report" />
+                        <Button onAction="#showAddBillingPanel" text="Add Bill" />
+                        <Button onAction="#showViewBillsPanel" text="View Bills" />
+                  <Button mnemonicParsing="false" onAction="#showRemoveBillsPanel" text="Remove Bills" />
                     </VBox>
                 </AnchorPane>
+            <AnchorPane fx:id="addBillingControls" visible="false">
+               <children>
+                  <GridPane>
+                    <columnConstraints>
+                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    </rowConstraints>
+                     <children>
+                        <TextField fx:id="addBillID" promptText="Add Bill ID" />
+                        <TextField fx:id="addBillAmount" promptText="Bill Number" GridPane.rowIndex="1" />
+                        <Label text="Enter Bill Id" GridPane.columnIndex="1" GridPane.halignment="LEFT" />
+                        <Label text="Enter Bill Amount" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="1" />
+                        <Button onAction="#addBill" text="Add Bill" GridPane.rowIndex="3" />
+                        <RadioButton fx:id="billPaid" mnemonicParsing="false" selected="true" text="Paid" GridPane.halignment="LEFT" GridPane.rowIndex="2">
+                           <toggleGroup>
+                              <ToggleGroup fx:id="Bill" />
+                           </toggleGroup>
+                        </RadioButton>
+                        <RadioButton fx:id="billNotPaid" mnemonicParsing="false" selected="true" text="Not Paid" toggleGroup="$Bill" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="2" />
+                        <Button mnemonicParsing="false" onAction="#billingBackButton" text="Back" GridPane.halignment="LEFT" GridPane.rowIndex="4" />
+                     </children>
+                  </GridPane>
+               </children>
+            </AnchorPane>
+            <AnchorPane fx:id="viewBillingControls" layoutX="10.0" layoutY="10.0" visible="false">
+               <children>
+                  <GridPane>
+                     <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                     </rowConstraints>
+                  </GridPane>
+               </children>
+            </AnchorPane>
             </StackPane>
             <StackPane fx:id="centralPanelStack" VBox.vgrow="ALWAYS">
                 <AnchorPane fx:id="patientsPanel" visible="false">
-                    <VBox layoutX="10.0" layoutY="10.0" spacing="10.0">
-                        <Label style="-fx-font-weight: bold; -fx-font-size: 14;" text="Patient Management" />
-                        <HBox spacing="10">
-                            <TextField fx:id="patientIdField" promptText="Enter Patient ID (for lookup)" />
-                            <Button  text="Load Patient" />
-                        </HBox>
-                        <TextField fx:id="patientNameField" promptText="Name" />
-                        <TextField fx:id="patientAgeField" promptText="Age" />
-                        <TextField fx:id="patientGenderField" promptText="Gender" />
-                        <TextField fx:id="patientAddressField" promptText="Address" />
-                        <TextField fx:id="patientPhoneField" promptText="Phone Number" />
-                        <TextField fx:id="patientDiagnosisField" promptText="Diagnosis" />
-                        <HBox spacing="10">
-                            <Button  text="Update Patient" />
-                            <Button  text="Clear Fields" />
-                        </HBox>
-                    </VBox>
+                    <Label layoutX="10.0" layoutY="10.0" text="Patient Panel Content" />
                 </AnchorPane>
                 <AnchorPane fx:id="pharmacyPanel" visible="false">
                     <Label layoutX="10.0" layoutY="10.0" text="Pharmacy Panel Content" />
                 </AnchorPane>
                 <AnchorPane fx:id="doctorsPanel" visible="false">
-                    <VBox layoutX="10.0" layoutY="10.0" spacing="10.0">
-                        <Label style="-fx-font-weight: bold;" text="Doctor Details" />
-                        <TextField fx:id="doctorIdField" promptText="Doctor/Staff ID" />
-                        <TextField fx:id="doctorNameField" editable="false" promptText="Name" />
-                        <TextField fx:id="doctorSpecializationField" promptText="Specialization" />
-                        <HBox spacing="10">
-                            <Button onAction="#handleLoadDoctorById" text="Load Doctor" />
-                            <Button onAction="#handleUpdateDoctor" text="Update Specialization" />
-                            <Button onAction="#handleClearDoctorFields" text="Clear Fields" />
-                        </HBox>
-                    </VBox>
+                    <Label layoutX="10.0" layoutY="10.0" text="Doctors Panel Content" />
                 </AnchorPane>
                 <AnchorPane fx:id="appointmentsPanel" visible="false">
                     <Label layoutX="10.0" layoutY="10.0" text="Appointments Panel Content" />
                 </AnchorPane>
                 <AnchorPane fx:id="billingPanel" visible="false">
                     <Label layoutX="10.0" layoutY="10.0" text="Billing Panel Content" />
-                </AnchorPane>
-                <AnchorPane fx:id="staffPanel" visible="false">
-                    <VBox layoutX="10.0" layoutY="10.0" spacing="10.0">
-                        <Label prefHeight="17.0" prefWidth="120.0" style="-fx-font-weight: bold;" text="Staff Management" />
-                        <TextField fx:id="staffIdField" prefHeight="25.0" prefWidth="282.0" promptText="Staff ID (for lookup/removal)" />
-                        <TextField fx:id="staffNameField" promptText="Name" />
-                        <TextField fx:id="staffRoleField" promptText="Role (e.g., Doctor, Nurse, Admin)" />
-                        <HBox spacing="10">
-                            <Button onAction="#handleLoadStaffById" text="Load Staff" />
-                            <Button onAction="#handleClearStaffFields" text="Clear Fields" />
-                        </HBox>
-                    </VBox>
                 </AnchorPane>
             </StackPane>
         </HBox>
