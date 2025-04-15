@@ -41,7 +41,7 @@ public class HelloController {
     @FXML private TextArea bottomTextArea;
     @FXML private Label statusLabel;
     @FXML private TextField idBIll;
-
+    @FXML private TextField removeIdBill;
 
     @FXML private TextField doctorIdField;
     @FXML private TextField doctorNameField;
@@ -149,33 +149,41 @@ public class HelloController {
     @FXML
     void addBill(ActionEvent event) {
         if (billPaid.isSelected()) {
-            int id = Integer.parseInt(addBillID.getText());
-            double amount = Double.parseDouble(addBillAmount.getText());
-            Data.storeNewBill(id, amount, true);
             try {
-                if (id < 0){
-                    throw new NumberFormatException();
+                int id = Integer.parseInt(addBillID.getText());
+                double amount = Double.parseDouble(addBillAmount.getText());
+                Data.storeNewBill(id, amount, true);
+                try {
+                    if (id < 0) {
+                        throw new NumberFormatException();
+                    }
+                } catch (NumberFormatException e) {
+                    showMessage("Invalid Bill ID", false);
                 }
-            } catch (NumberFormatException e) {
-                showMessage("Invalid Bill ID", false);
-            }
-            try {
-                if (amount < 0){
-                    throw new NumberFormatException();
+                try {
+                    if (amount < 0) {
+                        throw new NumberFormatException();
+                    }
+                } catch (NumberFormatException e) {
+                    showMessage("Bill amount cannot be negative.", false);
                 }
-            } catch (NumberFormatException e) {
-                showMessage("Bill amount cannot be negative.", false);
+                bottomTextArea.clear();
+                bottomTextArea.appendText("Bill with Id: " + id + " has been added to the system! ");
+                showMessage("Bill added succesfully.", true);
+            }catch (NumberFormatException e) {
+                showMessage("Invalid Input", false);
             }
-            bottomTextArea.clear();
-            bottomTextArea.appendText("Bill with Id: " + id + " has been added to the system! ");
-            showMessage("Bill added succesfully.", true);
         }
         else if(billNotPaid.isSelected()) {
-            int id = Integer.parseInt(addBillID.getText());
-            double amount = Double.parseDouble(addBillAmount.getText());
-            Data.storeNewBill(id, amount, false);
-            bottomTextArea.clear();
-            bottomTextArea.appendText("Bill with Id: " + id + " has been added to the system! ");
+            try {
+                int id = Integer.parseInt(addBillID.getText());
+                double amount = Double.parseDouble(addBillAmount.getText());
+                Data.storeNewBill(id, amount, false);
+                bottomTextArea.clear();
+                bottomTextArea.appendText("Bill with Id: " + id + " has been added to the system! ");
+            }catch (NumberFormatException e) {
+                showMessage("Invalid Input", false);
+            }
         }
     }
     @FXML
@@ -193,17 +201,38 @@ public class HelloController {
     }
     @FXML
     void viewIdBill(ActionEvent event) {
-        int id = Integer.parseInt(idBIll.getText());
-        bottomTextArea.clear();
-        if (Data.billsID.get(id) == null){
-            bottomTextArea.appendText("There are currently no bill registered with that ID. ");
+        try {
+            int id = Integer.parseInt(idBIll.getText());
+            bottomTextArea.clear();
+            if (Data.billsID.get(id) == null) {
+                bottomTextArea.appendText("There are currently no bill registered with that ID. ");
+            } else {
+                bottomTextArea.appendText("Id\t\tcost\t\tPaid");
+                bottomTextArea.appendText(Data.billsID.get(id).toString());
+            }
+        }catch (NumberFormatException e) {
+            showMessage("Invalid Input", false);
         }
-        else {
-            bottomTextArea.appendText("Id\t\tcost\t\tPaid");
-            bottomTextArea.appendText(Data.billsID.get(id).toString());
+    }
+    @FXML
+    void removeBill(ActionEvent event) {
+        bottomTextArea.clear();
+        try {
+            int id = Integer.parseInt(removeIdBill.getText());
+            if (removeIdBill.getText().isEmpty()) {
+                showMessage("Please Enter a valid Bill ID.", false);
+            }
+            if (Data.billsID.remove(id) != null) {
+                bottomTextArea.appendText("Bill " + id + " has been removed from the system!");
+            } else {
+                bottomTextArea.appendText("Bill not found.");
+            }
+        }catch (NumberFormatException e) {
+            showMessage("Invalid Bill ID", false);
         }
     }
     private void showMessage(String message, boolean success) {
+        statusLabel.setText("");
         statusLabel.setText(message);
         if (success) {
             statusLabel.setStyle("-fx-text-fill: green;");
