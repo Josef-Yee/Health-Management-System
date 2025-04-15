@@ -141,8 +141,6 @@
                         <Button mnemonicParsing="false" onAction="#viewIdBill" text="View Corresponding Bill" GridPane.columnIndex="1" GridPane.halignment="LEFT" />
                         <TextField fx:id="idBIll" promptText="Enter Bill Id" />
                         <Button mnemonicParsing="false" onAction="#viewAllBills" text="View All Bills" GridPane.rowIndex="1" />
-                        <Button mnemonicParsing="false" text="View Paid Bills" GridPane.rowIndex="2" />
-                        <Button layoutX="10.0" layoutY="73.0" mnemonicParsing="false" text="View Unpaid Bills" GridPane.rowIndex="3" />
                      </children>
                   </GridPane>
                </children>
