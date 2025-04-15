@@ -1,6 +1,9 @@
 package ca.ucalgary.finalprojectgui;
 
-
+import Data.Billing;
+import Data.Staff;
+import Data.Data;
+import Data.Doctor;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -37,6 +40,8 @@ public class HelloController {
     @FXML private TextField addBillID;
     @FXML private TextArea bottomTextArea;
     @FXML private Label statusLabel;
+    @FXML private TextField idBIll;
+
 
     @FXML private TextField doctorIdField;
     @FXML private TextField doctorNameField;
@@ -60,6 +65,9 @@ public class HelloController {
         appointmentControls.setVisible(false);
         billingControls.setVisible(false);
         StaffControls.setVisible(false);
+        addBillingControls.setVisible(false);
+        viewBillingControls.setVisible(false);
+        removeBillingControls.setVisible(false);
         visiblePane.setVisible(true);
     }
 
@@ -143,7 +151,7 @@ public class HelloController {
         if (billPaid.isSelected()) {
             int id = Integer.parseInt(addBillID.getText());
             double amount = Double.parseDouble(addBillAmount.getText());
-            Data.Data.storeNewBill(id, amount, true);
+            Data.storeNewBill(id, amount, true);
             try {
                 if (id < 0){
                     throw new NumberFormatException();
@@ -165,9 +173,34 @@ public class HelloController {
         else if(billNotPaid.isSelected()) {
             int id = Integer.parseInt(addBillID.getText());
             double amount = Double.parseDouble(addBillAmount.getText());
-            Data.Data.storeNewBill(id, amount, false);
+            Data.storeNewBill(id, amount, false);
             bottomTextArea.clear();
             bottomTextArea.appendText("Bill with Id: " + id + " has been added to the system! ");
+        }
+    }
+    @FXML
+    void viewAllBills(ActionEvent event) {
+        bottomTextArea.clear();
+        if (Data.billsID.isEmpty()){
+            bottomTextArea.appendText("There are currently no bills registered!");
+        }
+        else {
+            bottomTextArea.appendText("Id\t\tcost\t\tPaid");
+            for (Billing billing : Data.getAllBillings()) {
+                bottomTextArea.appendText("\n" + billing.toString());
+            }
+        }
+    }
+    @FXML
+    void viewIdBill(ActionEvent event) {
+        int id = Integer.parseInt(idBIll.getText());
+        bottomTextArea.clear();
+        if (Data.billsID.get(id) == null){
+            bottomTextArea.appendText("There are currently no bill registered with that ID. ");
+        }
+        else {
+            bottomTextArea.appendText("Id\t\tcost\t\tPaid");
+            bottomTextArea.appendText(Data.billsID.get(id).toString());
         }
     }
     private void showMessage(String message, boolean success) {
@@ -209,9 +242,9 @@ public class HelloController {
             statusLabel.setText("Please enter both name and role.");
             return;
         }
-        int id = Data.Data.staffIdCounter++;
-        Data.Staff newStaff = new Data.Staff(name, role, id);
-        Data.Data.storeStaff(newStaff);
+        int id = Data.staffIdCounter++;
+        Staff newStaff = new Staff(name, role, id);
+        Data.storeStaff(newStaff);
 
         statusLabel.setText("Staff added with ID: " + id);
 
@@ -226,13 +259,13 @@ public class HelloController {
     }
     @FXML
     private void handleViewAllStaff() {
-        if (Data.Data.staffMap.isEmpty()) {
+        if (Data.staffMap.isEmpty()) {
             bottomTextArea.setText("No staff in system.");
             return;
         }
 
         StringBuilder sb = new StringBuilder("All Staff:\n\n");
-        for (Data.Staff s : Data.Data.staffMap.values()) {
+        for (Staff s : Data.staffMap.values()) {
             sb.append("ID: ").append(s.getId())
                     .append(" | Name: ").append(s.getName())
                     .append(" | Role: ").append(s.getRole())
@@ -245,7 +278,7 @@ public class HelloController {
     private void handleRemoveStaff() {
         try {
             int id = Integer.parseInt(staffIdField.getText());
-            Data.Staff removed = Data.Data.staffMap.remove(id);
+            Staff removed = Data.staffMap.remove(id);
 
             if (removed != null) {
                 bottomTextArea.setText("Removed staff:\n" + removed.toString());
@@ -262,7 +295,7 @@ public class HelloController {
     private void handleLoadStaffById() {
         try {
             int id = Integer.parseInt(staffIdField.getText());
-            Data.Staff s = Data.Data.staffMap.get(id);
+            Staff s = Data.staffMap.get(id);
 
             if (s != null) {
                 staffNameField.setText(s.getName());
@@ -291,21 +324,21 @@ public class HelloController {
         try {
             int id = Integer.parseInt(doctorIdField.getText());
 
-            Data.Staff staff = Data.Data.staffMap.get(id);
+            Staff staff = Data.staffMap.get(id);
             if (staff == null || !staff.getRole().equalsIgnoreCase("Doctor")) {
                 statusLabel.setText("Staff ID not found or not a doctor.");
                 return;
             }
 
-            if (Data.Data.doctorMap.containsKey(id)) {
+            if (Data.doctorMap.containsKey(id)) {
                 statusLabel.setText("Doctor already exists with ID: " + id);
                 return;
             }
 
             doctorNameField.setText(staff.getName());
             String specialization = doctorSpecializationField.getText();
-            Data.Doctor doctor = new Data.Doctor(staff, specialization);
-            Data.Data.storeDoctor(doctor);
+            Doctor doctor = new Doctor(staff, specialization);
+            Data.storeDoctor(doctor);
 
             statusLabel.setText("Doctor added with ID: " + id);
             bottomTextArea.setText("New doctor:\n" + doctor);
@@ -319,7 +352,7 @@ public class HelloController {
     private void handleRemoveDoctor() {
         try {
             int id = Integer.parseInt(doctorIdField.getText());
-            Data.Doctor removed = Data.Data.doctorMap.remove(id);
+            Doctor removed = Data.doctorMap.remove(id);
 
 
             if (removed != null) {
@@ -337,7 +370,7 @@ public class HelloController {
     }
     @FXML
     private void handleViewAllDoctors() {
-        var all = Data.Data.getAllDoctors();
+        var all = Data.getAllDoctors();
 
         if (all.isEmpty()) {
             bottomTextArea.setText("No doctors in system.");
@@ -345,7 +378,7 @@ public class HelloController {
         }
 
         StringBuilder sb = new StringBuilder("Doctors:\n\n");
-        for (Data.Doctor d : all) {
+        for (Doctor d : all) {
             sb.append(d.toString()).append("\n");
         }
         bottomTextArea.setText(sb.toString());
@@ -354,7 +387,7 @@ public class HelloController {
     private void handleUpdateDoctor() {
         try {
             int id = Integer.parseInt(doctorIdField.getText());
-            Data.Doctor oldDoctor = Data.Data.getDoctor(id);
+            Doctor oldDoctor = Data.getDoctor(id);
 
             if (oldDoctor == null) {
                 statusLabel.setText("Doctor not found.");
@@ -364,8 +397,8 @@ public class HelloController {
             doctorNameField.setText(oldDoctor.getName());
 
             String specialization = doctorSpecializationField.getText();
-            Data.Doctor updated = new Data.Doctor(Data.Data.staffMap.get(id), specialization);
-            Data.Data.storeDoctor(updated);
+            Doctor updated = new Doctor(Data.staffMap.get(id), specialization);
+            Data.storeDoctor(updated);
 
             bottomTextArea.setText("Doctor updated:\n" + updated);
             statusLabel.setStyle("-fx-text-fill: green;");
@@ -380,7 +413,7 @@ public class HelloController {
     private void handleLoadDoctorById() {
         try {
             int id = Integer.parseInt(doctorIdField.getText());
-            Data.Doctor doc = Data.Data.getDoctor(id);
+            Doctor doc = Data.getDoctor(id);
 
             if (doc != null) {
                 doctorNameField.setText(doc.getName());
