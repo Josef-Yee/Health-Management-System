@@ -1,5 +1,7 @@
 package ca.ucalgary.finalprojectgui;
 
+import Data.Billing;
+import Data.Data;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -34,6 +36,7 @@ public class HelloController {
     @FXML private TextField addBillID;
     @FXML private TextArea bottomTextArea;
     @FXML private Label statusLabel;
+    @FXML private TextField idBIll;
 
 
 
@@ -49,6 +52,8 @@ public class HelloController {
         appointmentControls.setVisible(false);
         billingControls.setVisible(false);
         addBillingControls.setVisible(false);
+        viewBillingControls.setVisible(false);
+        removeBillingControls.setVisible(false);
         visiblePane.setVisible(true);
     }
 
@@ -121,7 +126,7 @@ public class HelloController {
         if (billPaid.isSelected()) {
             int id = Integer.parseInt(addBillID.getText());
             double amount = Double.parseDouble(addBillAmount.getText());
-            Data.Data.storeNewBill(id, amount, true);
+            Data.storeNewBill(id, amount, true);
             try {
                 if (id < 0){
                     throw new NumberFormatException();
@@ -143,10 +148,19 @@ public class HelloController {
         else if(billNotPaid.isSelected()) {
             int id = Integer.parseInt(addBillID.getText());
             double amount = Double.parseDouble(addBillAmount.getText());
-            Data.Data.storeNewBill(id, amount, false);
+            Data.storeNewBill(id, amount, false);
             bottomTextArea.clear();
             bottomTextArea.appendText("Bill with Id: " + id + " has been added to the system! ");
         }
+    }
+    @FXML
+    void viewAllBills(ActionEvent event) {
+        bottomTextArea.clear();
+        bottomTextArea.appendText("Id\t\tcost\t\tPaid");
+        for (Billing billing : Data.getAllBillings()) {
+            bottomTextArea.appendText("\n" + billing.toString());
+        }
+
     }
     private void showMessage(String message, boolean success) {
         statusLabel.setText(message);
