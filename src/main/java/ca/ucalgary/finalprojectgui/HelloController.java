@@ -1,6 +1,8 @@
 package ca.ucalgary.finalprojectgui;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
@@ -78,5 +80,13 @@ public class HelloController {
         showMainUI();
         showControlPanel(billingControls);
         showCentralPanel(billingPanel);
+    }
+    @FXML
+    public void aboutPopup(ActionEvent actionEvent) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Hospital Management System");
+        alert.setHeaderText("Message");
+        alert.setContentText("Authors: Josef Yee, Anneth Maziku, Revathi Mudimela.\nEmails: josef.yee@ucalgary.ca, anneth.maziku@ucalgary.ca, revathi.mudimela@ucalgary.ca ");
+        alert.show();
     }
 }
