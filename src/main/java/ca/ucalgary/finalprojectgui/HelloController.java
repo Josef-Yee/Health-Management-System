@@ -38,6 +38,10 @@ public class HelloController {
     @FXML private TextArea bottomTextArea;
     @FXML private Label statusLabel;
 
+    @FXML private TextField doctorIdField;
+    @FXML private TextField doctorNameField;
+    @FXML private TextField doctorSpecializationField;
+
     @FXML private TextField staffIdField;
     @FXML private TextField staffNameField;
     @FXML private TextField staffRoleField;
@@ -272,5 +276,124 @@ public class HelloController {
             statusLabel.setText("Invalid ID format.");
         }
 
+    }
+
+
+    @FXML
+    private void handleClearDoctorFields() {
+        doctorIdField.clear();
+        doctorNameField.clear();
+        doctorSpecializationField.clear();
+        bottomTextArea.clear();
+    }
+    @FXML
+    private void handleAddDoctor() {
+        try {
+            int id = Integer.parseInt(doctorIdField.getText());
+
+            Data.Staff staff = Data.Data.staffMap.get(id);
+            if (staff == null || !staff.getRole().equalsIgnoreCase("Doctor")) {
+                statusLabel.setText("Staff ID not found or not a doctor.");
+                return;
+            }
+
+            if (Data.Data.doctorMap.containsKey(id)) {
+                statusLabel.setText("Doctor already exists with ID: " + id);
+                return;
+            }
+
+            doctorNameField.setText(staff.getName());
+            String specialization = doctorSpecializationField.getText();
+            Data.Doctor doctor = new Data.Doctor(staff, specialization);
+            Data.Data.storeDoctor(doctor);
+
+            statusLabel.setText("Doctor added with ID: " + id);
+            bottomTextArea.setText("New doctor:\n" + doctor);
+
+
+        } catch (NumberFormatException e) {
+            statusLabel.setText(" Invalid ID format.");
+        }
+    }
+    @FXML
+    private void handleRemoveDoctor() {
+        try {
+            int id = Integer.parseInt(doctorIdField.getText());
+            Data.Doctor removed = Data.Data.doctorMap.remove(id);
+
+
+            if (removed != null) {
+                bottomTextArea.setText("Doctor removed:\n" + removed);
+                statusLabel.setStyle("-fx-text-fill: green;");
+                statusLabel.setText("Doctor removed.");
+                handleClearDoctorFields();
+            } else {
+                statusLabel.setStyle("-fx-text-fill: red;");
+                statusLabel.setText(" Doctor not found with ID: " + id);
+            }
+        } catch (NumberFormatException e) {
+            statusLabel.setText(" Invalid ID.");
+        }
+    }
+    @FXML
+    private void handleViewAllDoctors() {
+        var all = Data.Data.getAllDoctors();
+
+        if (all.isEmpty()) {
+            bottomTextArea.setText("No doctors in system.");
+            return;
+        }
+
+        StringBuilder sb = new StringBuilder("Doctors:\n\n");
+        for (Data.Doctor d : all) {
+            sb.append(d.toString()).append("\n");
+        }
+        bottomTextArea.setText(sb.toString());
+    }
+    @FXML
+    private void handleUpdateDoctor() {
+        try {
+            int id = Integer.parseInt(doctorIdField.getText());
+            Data.Doctor oldDoctor = Data.Data.getDoctor(id);
+
+            if (oldDoctor == null) {
+                statusLabel.setText("Doctor not found.");
+                return;
+            }
+
+            doctorNameField.setText(oldDoctor.getName());
+
+            String specialization = doctorSpecializationField.getText();
+            Data.Doctor updated = new Data.Doctor(Data.Data.staffMap.get(id), specialization);
+            Data.Data.storeDoctor(updated);
+
+            bottomTextArea.setText("Doctor updated:\n" + updated);
+            statusLabel.setStyle("-fx-text-fill: green;");
+            statusLabel.setText("Doctor specialization updated.");
+
+        } catch (Exception e) {
+            statusLabel.setStyle("-fx-text-fill: red;");
+            statusLabel.setText("Error: " + e.getMessage());
+        }
+    }
+    @FXML
+    private void handleLoadDoctorById() {
+        try {
+            int id = Integer.parseInt(doctorIdField.getText());
+            Data.Doctor doc = Data.Data.getDoctor(id);
+
+            if (doc != null) {
+                doctorNameField.setText(doc.getName());
+                doctorSpecializationField.setText(doc.getSpecialization());
+                bottomTextArea.setText("Doctor loaded:\n" + doc);
+                statusLabel.setText("Doctor loaded.");
+            } else {
+                statusLabel.setStyle("-fx-text-fill: green;");
+                statusLabel.setText("Doctor not found with ID: " + id);
+            }
+        } catch (NumberFormatException e) {
+            statusLabel.setStyle("-fx-text-fill: red;");
+            statusLabel.setText("Invalid ID.");
+        }
     }
 }

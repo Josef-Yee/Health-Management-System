@@ -67,9 +67,9 @@
                 </AnchorPane>
                 <AnchorPane fx:id="doctorControls" visible="false">
                     <VBox spacing="10.0">
-                        <Button text="Add Doctor" />
-                        <Button text="View Doctors" />
-                        <Button text="Schedule Shifts" />
+                        <Button onAction="#handleAddDoctor" prefHeight="25.0" prefWidth="102.0" text="Add Doctor" />
+                        <Button onAction="#handleViewAllDoctors" prefHeight="25.0" prefWidth="103.0" text="View Doctors" />
+                        <Button onAction="#handleRemoveDoctor" prefHeight="25.0" prefWidth="105.0" text="Remove Doctor" />
                     </VBox>
                 </AnchorPane>
                 <AnchorPane fx:id="appointmentControls" visible="false">
@@ -149,7 +149,17 @@
                     <Label layoutX="10.0" layoutY="10.0" text="Pharmacy Panel Content" />
                 </AnchorPane>
                 <AnchorPane fx:id="doctorsPanel" visible="false">
-                    <Label layoutX="10.0" layoutY="10.0" text="Doctors Panel Content" />
+                    <VBox layoutX="10.0" layoutY="10.0" spacing="10.0">
+                        <Label style="-fx-font-weight: bold;" text="Doctor Details" />
+                        <TextField fx:id="doctorIdField" promptText="Doctor/Staff ID" />
+                        <TextField fx:id="doctorNameField" editable="false" promptText="Name" />
+                        <TextField fx:id="doctorSpecializationField" promptText="Specialization" />
+                        <HBox spacing="10">
+                            <Button onAction="#handleLoadDoctorById" text="Load Doctor" />
+                            <Button onAction="#handleUpdateDoctor" text="Update Specialization" />
+                            <Button onAction="#handleClearDoctorFields" text="Clear Fields" />
+                        </HBox>
+                    </VBox>
                 </AnchorPane>
                 <AnchorPane fx:id="appointmentsPanel" visible="false">
                     <Label layoutX="10.0" layoutY="10.0" text="Appointments Panel Content" />
