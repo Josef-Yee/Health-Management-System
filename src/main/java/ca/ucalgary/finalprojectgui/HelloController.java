@@ -4,6 +4,9 @@ import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
+import javafx.scene.control.RadioButton;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
@@ -18,12 +21,21 @@ public class HelloController {
     @FXML private AnchorPane doctorControls;
     @FXML private AnchorPane appointmentControls;
     @FXML private AnchorPane billingControls;
+    @FXML private AnchorPane addBillingControls;
 
     @FXML private AnchorPane patientsPanel;
     @FXML private AnchorPane pharmacyPanel;
     @FXML private AnchorPane doctorsPanel;
     @FXML private AnchorPane appointmentsPanel;
     @FXML private AnchorPane billingPanel;
+
+    @FXML private RadioButton billNotPaid;
+    @FXML private RadioButton billPaid;
+    @FXML private TextField addBillAmount;
+    @FXML private TextField addBillID;
+    @FXML private TextArea bottomTextArea;
+
+
 
 
     private void showMainUI() {
@@ -36,6 +48,7 @@ public class HelloController {
         doctorControls.setVisible(false);
         appointmentControls.setVisible(false);
         billingControls.setVisible(false);
+        addBillingControls.setVisible(false);
         visiblePane.setVisible(true);
     }
 
@@ -82,6 +95,43 @@ public class HelloController {
         showControlPanel(billingControls);
         showCentralPanel(billingPanel);
     }
+    @FXML
+    public void showAddBillingPanel() {
+        showMainUI();
+        showControlPanel(addBillingControls);
+    }
+    @FXML
+    void billingBackButton(ActionEvent event) {
+        showMainUI();
+        showControlPanel(billingControls);
+        showCentralPanel(billingPanel);
+    }
+    @FXML
+    void addBill(ActionEvent event) {
+        if (billPaid.isSelected()) {
+            int id = Integer.parseInt(addBillID.getText());
+            double amount = Double.parseDouble(addBillAmount.getText());
+            Data.Data.storeNewBill(id, amount, true);
+            try {
+                if (id <= 0){
+                    throw new NumberFormatException();
+                }
+            } catch (NumberFormatException e) {
+
+            }
+            bottomTextArea.clear();
+            bottomTextArea.appendText("Bill with Id: " + id + " has been added to the system! ");
+        }
+        else if(billNotPaid.isSelected()) {
+            int id = Integer.parseInt(addBillID.getText());
+            double amount = Double.parseDouble(addBillAmount.getText());
+            Data.Data.storeNewBill(id, amount, false);
+            bottomTextArea.clear();
+            bottomTextArea.appendText("Bill with Id: " + id + " has been added to the system! ");
+        }
+    }
+
+    show
     @FXML
     public void aboutPopup(ActionEvent actionEvent) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
