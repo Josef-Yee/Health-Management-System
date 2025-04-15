@@ -43,7 +43,8 @@
             <Button maxWidth="Infinity" onAction="#showPatientsPanel" text="Patients" HBox.hgrow="ALWAYS" />
             <Button maxWidth="Infinity" onAction="#showDoctorsPanel" text="Doctors" HBox.hgrow="ALWAYS" />
             <Button maxWidth="Infinity" onAction="#showAppointmentsPanel" text="Manage Appointments" HBox.hgrow="ALWAYS" />
-            <Button maxWidth="Infinity" onAction="#showBillingPanel" text="Billing Hospital Staff" HBox.hgrow="ALWAYS" />
+            <Button maxWidth="Infinity" onAction="#showBillingPanel" text="Billing" HBox.hgrow="ALWAYS" />
+            <Button maxWidth="Infinity" onAction="#showHospitalStaffPanel" text="Hospital Staff" HBox.hgrow="ALWAYS" />
         </children>
     </HBox>
     <VBox prefHeight="428.0" prefWidth="1000.0" spacing="5.0" VBox.vgrow="ALWAYS">
@@ -82,6 +83,13 @@
                         <Button onAction="#showAddBillingPanel" text="Add Bill" />
                         <Button onAction="#showViewBillsPanel" text="View Bills" />
                   <Button mnemonicParsing="false" onAction="#showRemoveBillsPanel" text="Remove Bills" />
+                    </VBox>
+                </AnchorPane>
+                <AnchorPane fx:id="StaffControls" visible="false">
+                    <VBox spacing="10.0">
+                        <Button onAction="#handleAddStaff" prefHeight="25.0" prefWidth="128.0" text="Add Staff" />
+                        <Button onAction="#handleViewAllStaff" prefHeight="25.0" prefWidth="129.0" text="View Staff Members" />
+                        <Button onAction="#handleRemoveStaff" prefHeight="25.0" prefWidth="129.0" text="Remove Staff" />
                     </VBox>
                 </AnchorPane>
             <AnchorPane fx:id="addBillingControls" visible="false">
@@ -172,6 +180,18 @@
                 </AnchorPane>
                 <AnchorPane fx:id="billingPanel" visible="false">
                     <Label layoutX="10.0" layoutY="10.0" text="Billing Panel Content" />
+                </AnchorPane>
+                <AnchorPane fx:id="staffPanel" visible="false">
+                    <VBox layoutX="10.0" layoutY="10.0" spacing="10.0">
+                        <Label prefHeight="17.0" prefWidth="120.0" style="-fx-font-weight: bold;" text="Staff Management" />
+                        <TextField fx:id="staffIdField" prefHeight="25.0" prefWidth="282.0" promptText="Staff ID (for lookup/removal)" />
+                        <TextField fx:id="staffNameField" promptText="Name" />
+                        <TextField fx:id="staffRoleField" promptText="Role (e.g., Doctor, Nurse, Admin)" />
+                        <HBox spacing="10">
+                            <Button onAction="#handleLoadStaffById" text="Load Staff" />
+                            <Button onAction="#handleClearStaffFields" text="Clear Fields" />
+                        </HBox>
+                    </VBox>
                 </AnchorPane>
             </StackPane>
         </HBox>
