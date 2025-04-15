@@ -1,5 +1,6 @@
 package ca.ucalgary.finalprojectgui;
 
+
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -17,6 +18,7 @@ public class HelloController {
     @FXML private AnchorPane pharmacyControls;
     @FXML private AnchorPane doctorControls;
     @FXML private AnchorPane appointmentControls;
+    @FXML private AnchorPane StaffControls;
     @FXML private AnchorPane billingControls;
     @FXML private AnchorPane addBillingControls;
     @FXML private AnchorPane viewBillingControls;
@@ -27,6 +29,7 @@ public class HelloController {
     @FXML private AnchorPane doctorsPanel;
     @FXML private AnchorPane appointmentsPanel;
     @FXML private AnchorPane billingPanel;
+    @FXML private AnchorPane staffPanel;
 
     @FXML private RadioButton billNotPaid;
     @FXML private RadioButton billPaid;
@@ -34,6 +37,10 @@ public class HelloController {
     @FXML private TextField addBillID;
     @FXML private TextArea bottomTextArea;
     @FXML private Label statusLabel;
+
+    @FXML private TextField staffIdField;
+    @FXML private TextField staffNameField;
+    @FXML private TextField staffRoleField;
 
 
 
@@ -48,7 +55,7 @@ public class HelloController {
         doctorControls.setVisible(false);
         appointmentControls.setVisible(false);
         billingControls.setVisible(false);
-        addBillingControls.setVisible(false);
+        StaffControls.setVisible(false);
         visiblePane.setVisible(true);
     }
 
@@ -58,6 +65,7 @@ public class HelloController {
         doctorsPanel.setVisible(false);
         appointmentsPanel.setVisible(false);
         billingPanel.setVisible(false);
+        staffPanel.setVisible(false);
         visiblePane.setVisible(true);
     }
 
@@ -95,6 +103,16 @@ public class HelloController {
         showControlPanel(billingControls);
         showCentralPanel(billingPanel);
     }
+
+    @FXML
+    public void showHospitalStaffPanel(){
+        showMainUI();
+        showControlPanel(StaffControls);
+        showCentralPanel(staffPanel);
+    }
+
+
+
     @FXML
     public void showAddBillingPanel() {
         showMainUI();
@@ -168,5 +186,91 @@ public class HelloController {
     @FXML
     public void exitApp(ActionEvent actionEvent) {
         Platform.exit();
+    }
+
+
+    @FXML
+    private void handleClearStaffFields() {
+        staffIdField.clear();
+        staffNameField.clear();
+        staffRoleField.clear();
+        bottomTextArea.clear();
+    }
+    @FXML
+    private void handleAddStaff() {
+        String name = staffNameField.getText();
+        String role = staffRoleField.getText();
+
+        if (name.isEmpty() || role.isEmpty()) {
+            statusLabel.setText("Please enter both name and role.");
+            return;
+        }
+        int id = Data.Data.staffIdCounter++;
+        Data.Staff newStaff = new Data.Staff(name, role, id);
+        Data.Data.storeStaff(newStaff);
+
+        statusLabel.setText("Staff added with ID: " + id);
+
+        bottomTextArea.setText(
+                "New Staff Member Added:\n" +
+                        "ID: " + id + "\n" +
+                        "Name: " + name + "\n" +
+                        "Role: " + role
+        );
+
+        handleClearStaffFields();
+    }
+    @FXML
+    private void handleViewAllStaff() {
+        if (Data.Data.staffMap.isEmpty()) {
+            bottomTextArea.setText("No staff in system.");
+            return;
+        }
+
+        StringBuilder sb = new StringBuilder("All Staff:\n\n");
+        for (Data.Staff s : Data.Data.staffMap.values()) {
+            sb.append("ID: ").append(s.getId())
+                    .append(" | Name: ").append(s.getName())
+                    .append(" | Role: ").append(s.getRole())
+                    .append("\n");
+        }
+
+        bottomTextArea.setText(sb.toString());
+    }
+    @FXML
+    private void handleRemoveStaff() {
+        try {
+            int id = Integer.parseInt(staffIdField.getText());
+            Data.Staff removed = Data.Data.staffMap.remove(id);
+
+            if (removed != null) {
+                bottomTextArea.setText("Removed staff:\n" + removed.toString());
+                statusLabel.setText(" Staff removed.");
+                handleClearStaffFields();
+            } else {
+                statusLabel.setText(" No staff found with ID: " + id);
+            }
+        } catch (NumberFormatException e) {
+            statusLabel.setText("Invalid ID.");
+        }
+    }
+    @FXML
+    private void handleLoadStaffById() {
+        try {
+            int id = Integer.parseInt(staffIdField.getText());
+            Data.Staff s = Data.Data.staffMap.get(id);
+
+            if (s != null) {
+                staffNameField.setText(s.getName());
+                staffRoleField.setText(s.getRole());
+                bottomTextArea.setText("Staff loaded:\n" + s.toString());
+                statusLabel.setText("Staff loaded.");
+            } else {
+                statusLabel.setText("No staff with ID: " + id);
+            }
+        } catch (NumberFormatException e) {
+            statusLabel.setText("Invalid ID format.");
+        }
+
     }
 }
