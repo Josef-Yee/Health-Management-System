@@ -3,10 +3,7 @@ package ca.ucalgary.finalprojectgui;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import javafx.scene.control.RadioButton;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
@@ -34,6 +31,7 @@ public class HelloController {
     @FXML private TextField addBillAmount;
     @FXML private TextField addBillID;
     @FXML private TextArea bottomTextArea;
+    @FXML private Label statusLabel;
 
 
 
@@ -131,7 +129,15 @@ public class HelloController {
         }
     }
 
-    show
+    private void showMessage(String message, boolean success) {
+        statusLabel.setText(message);
+        if (success) {
+            statusLabel.setStyle("-fx-text-fill: green;");
+        }
+        else {
+            statusLabel.setStyle("-fx-text-fill: red;");
+        }
+    }
     @FXML
     public void aboutPopup(ActionEvent actionEvent) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
