@@ -246,6 +246,7 @@ public class HelloController {
         Staff newStaff = new Staff(name, role, id);
         Data.storeStaff(newStaff);
 
+        statusLabel.setStyle("-fx-text-fill: green;");
         statusLabel.setText("Staff added with ID: " + id);
 
         bottomTextArea.setText(
@@ -272,6 +273,7 @@ public class HelloController {
                     .append("\n");
         }
 
+        statusLabel.setText(" Veiwing all the staff");
         bottomTextArea.setText(sb.toString());
     }
     @FXML
@@ -282,12 +284,15 @@ public class HelloController {
 
             if (removed != null) {
                 bottomTextArea.setText("Removed staff:\n" + removed.toString());
+                statusLabel.setStyle("-fx-text-fill: green;");
                 statusLabel.setText(" Staff removed.");
                 handleClearStaffFields();
             } else {
+                statusLabel.setStyle("-fx-text-fill: red;");
                 statusLabel.setText(" No staff found with ID: " + id);
             }
         } catch (NumberFormatException e) {
+            statusLabel.setStyle("-fx-text-fill: red;");
             statusLabel.setText("Invalid ID.");
         }
     }
@@ -300,12 +305,15 @@ public class HelloController {
             if (s != null) {
                 staffNameField.setText(s.getName());
                 staffRoleField.setText(s.getRole());
-                bottomTextArea.setText("Staff loaded:\n" + s.toString());
+                bottomTextArea.setText("Staff loaded:\n" + s);
+                statusLabel.setStyle("-fx-text-fill: green;");
                 statusLabel.setText("Staff loaded.");
             } else {
+                statusLabel.setStyle("-fx-text-fill: red;");
                 statusLabel.setText("No staff with ID: " + id);
             }
         } catch (NumberFormatException e) {
+            statusLabel.setStyle("-fx-text-fill: red;");
             statusLabel.setText("Invalid ID format.");
         }
 
@@ -326,11 +334,13 @@ public class HelloController {
 
             Staff staff = Data.staffMap.get(id);
             if (staff == null || !staff.getRole().equalsIgnoreCase("Doctor")) {
+                statusLabel.setStyle("-fx-text-fill: red;");
                 statusLabel.setText("Staff ID not found or not a doctor.");
                 return;
             }
 
             if (Data.doctorMap.containsKey(id)) {
+                statusLabel.setStyle("-fx-text-fill: red;");
                 statusLabel.setText("Doctor already exists with ID: " + id);
                 return;
             }
@@ -340,11 +350,13 @@ public class HelloController {
             Doctor doctor = new Doctor(staff, specialization);
             Data.storeDoctor(doctor);
 
+            statusLabel.setStyle("-fx-text-fill: green;");
             statusLabel.setText("Doctor added with ID: " + id);
             bottomTextArea.setText("New doctor:\n" + doctor);
 
 
         } catch (NumberFormatException e) {
+            statusLabel.setStyle("-fx-text-fill: red;");
             statusLabel.setText(" Invalid ID format.");
         }
     }
@@ -362,9 +374,11 @@ public class HelloController {
                 handleClearDoctorFields();
             } else {
                 statusLabel.setStyle("-fx-text-fill: red;");
+                statusLabel.setStyle("-fx-text-fill: red;");
                 statusLabel.setText(" Doctor not found with ID: " + id);
             }
         } catch (NumberFormatException e) {
+            statusLabel.setStyle("-fx-text-fill: red;");
             statusLabel.setText(" Invalid ID.");
         }
     }
@@ -382,6 +396,7 @@ public class HelloController {
             sb.append(d.toString()).append("\n");
         }
         bottomTextArea.setText(sb.toString());
+        statusLabel.setText("Viewing all doctors");
     }
     @FXML
     private void handleUpdateDoctor() {
