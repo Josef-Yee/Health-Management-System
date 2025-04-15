@@ -1,5 +1,6 @@
 package ca.ucalgary.finalprojectgui;
 
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -88,5 +89,9 @@ public class HelloController {
         alert.setHeaderText("Message");
         alert.setContentText("Authors: Josef Yee, Anneth Maziku, Revathi Mudimela.\nEmails: josef.yee@ucalgary.ca, anneth.maziku@ucalgary.ca, revathi.mudimela@ucalgary.ca ");
         alert.show();
+    }
+    @FXML
+    public void exitApp(ActionEvent actionEvent) {
+        Platform.exit();
     }
 }

@@ -20,7 +20,7 @@
                 <items>
                     <MenuItem text="Load" />
                     <MenuItem text="Save" />
-                    <MenuItem text="Exit" />
+                    <MenuItem onAction="#exitApp" text="Exit" />
                 </items>
             </Menu>
             <Menu text="Help">
