@@ -156,11 +156,27 @@ public class HelloController {
     @FXML
     void viewAllBills(ActionEvent event) {
         bottomTextArea.clear();
-        bottomTextArea.appendText("Id\t\tcost\t\tPaid");
-        for (Billing billing : Data.getAllBillings()) {
-            bottomTextArea.appendText("\n" + billing.toString());
+        if (Data.billsID.isEmpty()){
+            bottomTextArea.appendText("There are currently no bills registered!");
         }
-
+        else {
+            bottomTextArea.appendText("Id\t\tcost\t\tPaid");
+            for (Billing billing : Data.getAllBillings()) {
+                bottomTextArea.appendText("\n" + billing.toString());
+            }
+        }
+    }
+    @FXML
+    void viewIdBill(ActionEvent event) {
+        int id = Integer.parseInt(idBIll.getText());
+        bottomTextArea.clear();
+        if (Data.billsID.get(id) == null){
+            bottomTextArea.appendText("There are currently no bill registered with that ID. ");
+        }
+        else {
+            bottomTextArea.appendText("Id\t\tcost\t\tPaid");
+            bottomTextArea.appendText(Data.billsID.get(id).toString());
+        }
     }
     private void showMessage(String message, boolean success) {
         statusLabel.setText(message);
