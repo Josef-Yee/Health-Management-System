@@ -111,14 +111,22 @@ public class HelloController {
             double amount = Double.parseDouble(addBillAmount.getText());
             Data.Data.storeNewBill(id, amount, true);
             try {
-                if (id <= 0){
+                if (id < 0){
                     throw new NumberFormatException();
                 }
             } catch (NumberFormatException e) {
-
+                showMessage("Invalid Bill ID", false);
+            }
+            try {
+                if (amount < 0){
+                    throw new NumberFormatException();
+                }
+            } catch (NumberFormatException e) {
+                showMessage("Bill amount cannot be negative.", false);
             }
             bottomTextArea.clear();
             bottomTextArea.appendText("Bill with Id: " + id + " has been added to the system! ");
+            showMessage("Bill added succesfully.", true);
         }
         else if(billNotPaid.isSelected()) {
             int id = Integer.parseInt(addBillID.getText());
