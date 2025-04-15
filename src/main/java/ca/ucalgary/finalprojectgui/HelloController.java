@@ -19,6 +19,8 @@ public class HelloController {
     @FXML private AnchorPane appointmentControls;
     @FXML private AnchorPane billingControls;
     @FXML private AnchorPane addBillingControls;
+    @FXML private AnchorPane viewBillingControls;
+    @FXML private AnchorPane removeBillingControls;
 
     @FXML private AnchorPane patientsPanel;
     @FXML private AnchorPane pharmacyPanel;
@@ -99,6 +101,16 @@ public class HelloController {
         showControlPanel(addBillingControls);
     }
     @FXML
+    public void showViewBillsPanel() {
+        showMainUI();
+        showControlPanel(viewBillingControls);
+    }
+    @FXML
+    public void showRemoveBillsPanel() {
+        showMainUI();
+        showControlPanel(removeBillingControls);
+    }
+    @FXML
     void billingBackButton(ActionEvent event) {
         showMainUI();
         showControlPanel(billingControls);
@@ -136,7 +148,6 @@ public class HelloController {
             bottomTextArea.appendText("Bill with Id: " + id + " has been added to the system! ");
         }
     }
-
     private void showMessage(String message, boolean success) {
         statusLabel.setText(message);
         if (success) {
