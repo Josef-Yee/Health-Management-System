@@ -17,8 +17,35 @@ import javafx.scene.layout.StackPane;
 
 public class HelloController {
 
-    @FXML private AnchorPane welcomePane;
-    @FXML private HBox mainContentBox;
+    @FXML
+    private AnchorPane welcomePane;
+    @FXML
+    private HBox mainContentBox;
+
+    @FXML
+    private AnchorPane patientControls;
+    @FXML
+    private AnchorPane pharmacyControls;
+    @FXML
+    private AnchorPane doctorControls;
+    @FXML
+    private AnchorPane appointmentControls;
+    @FXML
+    private AnchorPane StaffControls;
+    @FXML
+    private AnchorPane billingControls;
+    @FXML
+    private AnchorPane addBillingControls;
+    @FXML
+    private AnchorPane viewBillingControls;
+    @FXML
+    private AnchorPane removeBillingControls;
+    @FXML
+    private AnchorPane addAppointmentControls;
+    @FXML
+    private AnchorPane viewAppointmentControls;
+    @FXML
+    private AnchorPane cancelAppointmentControls;
 
     @FXML private AnchorPane patientControls;
     @FXML private AnchorPane pharmacyControls;
