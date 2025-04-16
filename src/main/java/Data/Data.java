@@ -309,13 +309,16 @@ public class Data {
         }
     }
 
+    public static void storeInventory(Data.Inventory inventory) {
+    }
 
-    public void addInventory(Inventory inventory) {
-        try {
-            inventory.wait(inventory.getQuantity());
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
+
+
+    public static void addInventory(Inventory inventoryItem) {
+        String medicine = inventoryItem.getMedicine();
+        int quantity = inventoryItem.getQuantity();
+
+        inventory.put(medicine, inventory.getOrDefault(medicine, 0) + quantity);
     }
 
     // Remove an inventory item
