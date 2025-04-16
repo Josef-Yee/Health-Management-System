@@ -4,6 +4,7 @@ import Data.Billing;
 import Data.Staff;
 import Data.Data;
 import Data.Doctor;
+import Data.Appointment;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -45,6 +46,10 @@ public class HelloController {
     @FXML private Label statusLabel;
     @FXML private TextField idBIll;
     @FXML private TextField removeIdBill;
+
+    @FXML private TextField addAppointmentName;
+    @FXML private TextField addDoctorId;
+    @FXML private TextField addDateandTime;
 
     @FXML private TextField doctorIdField;
     @FXML private TextField doctorNameField;
@@ -162,10 +167,40 @@ public class HelloController {
         showControlPanel(cancelAppointmentControls);
     }
     @FXML
+    void appointmentBackButton(ActionEvent event) {
+        showMainUI();
+        showControlPanel(appointmentControls);
+        showCentralPanel(appointmentsPanel);
+    }
+    @FXML
     void billingBackButton(ActionEvent event) {
         showMainUI();
         showControlPanel(billingControls);
         showCentralPanel(billingPanel);
+    }
+    @FXML
+    void addAppointment(ActionEvent event) {
+        try {
+            String name = addAppointmentName.getText();
+            int doctorID = Integer.parseInt(addDoctorId.getText());
+            String dateAndTime = addDateandTime.getText();
+// Check doctor exists
+            if (!Data.doctorMap.containsKey(doctorID)) {
+                showMessage("Doctor ID not found.", false );
+            }
+// Check for time conflict
+            for (Appointment appointment : Data.getAllAppointments()) {
+                if (appointment.getDoctorId() == doctorID && appointment.getDateTime().equalsIgnoreCase(dateAndTime)) {
+                    bottomTextArea.appendText("This doctor already has an appointment at this time.");
+                }
+            }
+            Appointment appointment = new Appointment(Data.appointmentIdCounter, doctorID, name, dateAndTime);
+            Data.storeAppointment(appointment);
+            bottomTextArea.clear();
+            bottomTextArea.appendText("Data.Appointment booked with ID: " + Data.appointmentIdCounter++);
+        } catch (RuntimeException e) {
+            throw new RuntimeException(e);
+        }
     }
     @FXML
     void addBill(ActionEvent event) {
