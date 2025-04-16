@@ -5,7 +5,12 @@ public class Inventory {
     private String medicine;
     private int quantity;
 
-    // Constructor
+    /**
+     * Constructs an Inventory item with the specified medicine name and quantity.
+     *
+     * @param medicine The name of the medicine.
+     * @param quantity The amount in stock.
+     */
     public Inventory(String medicine, int quantity) {
         this.medicine = medicine;
         this.quantity = quantity;
