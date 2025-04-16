@@ -258,6 +258,44 @@ public class Data {
     }
 
 
+    // Add new inventory item or update an existing one
+    public static boolean addInventoryItem(String medicine, int amount) {
+        if (inventory.containsKey(medicine)) {
+            // Update the existing inventory
+            int currentAmount = inventory.get(medicine);
+            inventory.put(medicine, currentAmount + amount);
+            return false; // Returning false to indicate an update
+        } else {
+            // Add new inventory item
+            inventory.put(medicine, amount);
+            return true; // Returning true to indicate a new addition
+        }
+    }
+
+    // Remove an inventory item
+    public static boolean removeInventoryItem(String medicine) {
+        if (inventory.containsKey(medicine)) {
+            inventory.remove(medicine);
+            return true; // Successfully removed
+        }
+        return false; // Item doesn't exist
+    }
+
+    // Check if an inventory item exists
+    public static boolean inventoryExists(String medicine) {
+        return inventory.containsKey(medicine);
+    }
+
+    // Get the quantity of a medicine
+    public static int getInventoryQuantity(String medicine) {
+        return inventory.getOrDefault(medicine, 0);
+    }
+
+    // List all inventory items
+    public static HashMap<String, Integer> getAllInventoryItems() {
+        return inventory; // Return the entire inventory
+    }
+
 
 }
 
