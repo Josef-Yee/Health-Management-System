@@ -26,6 +26,9 @@ public class HelloController {
     @FXML private AnchorPane addBillingControls;
     @FXML private AnchorPane viewBillingControls;
     @FXML private AnchorPane removeBillingControls;
+    @FXML private AnchorPane addAppointmentControls;
+    @FXML private AnchorPane viewAppointmentControls;
+    @FXML private AnchorPane cancelAppointmentControls;
 
     @FXML private AnchorPane patientsPanel;
     @FXML private AnchorPane pharmacyPanel;
@@ -68,6 +71,9 @@ public class HelloController {
         addBillingControls.setVisible(false);
         viewBillingControls.setVisible(false);
         removeBillingControls.setVisible(false);
+        addAppointmentControls.setVisible(false);
+        viewAppointmentControls.setVisible(false);
+        cancelAppointmentControls.setVisible(false);
         visiblePane.setVisible(true);
     }
 
@@ -139,6 +145,21 @@ public class HelloController {
     public void showRemoveBillsPanel() {
         showMainUI();
         showControlPanel(removeBillingControls);
+    }
+    @FXML
+    public void showAddAppointmentsPanel() {
+        showMainUI();
+        showControlPanel(addAppointmentControls);
+    }
+    @FXML
+    public void showViewAppointmentsPanel() {
+        showMainUI();
+        showControlPanel(viewAppointmentControls);
+    }
+    @FXML
+    public void showCancelAppointmentsPanel() {
+        showMainUI();
+        showControlPanel(cancelAppointmentControls);
     }
     @FXML
     void billingBackButton(ActionEvent event) {

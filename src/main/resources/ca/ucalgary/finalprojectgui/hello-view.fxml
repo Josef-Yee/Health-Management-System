@@ -74,8 +74,9 @@
                 </AnchorPane>
                 <AnchorPane fx:id="appointmentControls" visible="false">
                     <VBox spacing="10.0">
-                        <Button text="Schedule Appointment" />
-                        <Button text="Cancel Appointment" />
+                        <Button onAction="#showAddAppointmentsPanel" text="Schedule Appointment" />
+                  <Button layoutX="10.0" layoutY="10.0" onAction="#showViewAppointmentsPanel" text="View Appointments" />
+                        <Button onAction="#showCancelAppointmentsPanel" text="Cancel Appointment" />
                     </VBox>
                 </AnchorPane>
                 <AnchorPane fx:id="billingControls" visible="false">
@@ -163,6 +164,83 @@
                      </rowConstraints>
                      <children>
                         <TextField fx:id="removeIdBill" promptText="Enter Id" />
+                        <Button mnemonicParsing="false" onAction="#removeBill" text="Remove Bill" GridPane.rowIndex="1" />
+                        <Button mnemonicParsing="false" onAction="#billingBackButton" text="Back" GridPane.rowIndex="2" />
+                        <Label text="Enter Bill Id" GridPane.columnIndex="1" />
+                     </children>
+                  </GridPane>
+               </children>
+            </AnchorPane>
+            <AnchorPane fx:id="addAppointmentControls" layoutX="10.0" layoutY="10.0" visible="false">
+               <children>
+                  <GridPane>
+                     <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                     </rowConstraints>
+                     <children>
+                        <TextField fx:id="addBillID1" promptText="Add Bill ID" />
+                        <TextField fx:id="addBillAmount1" promptText="Bill Number" GridPane.rowIndex="1" />
+                        <Label text="Enter Bill Id" GridPane.columnIndex="1" GridPane.halignment="LEFT" />
+                        <Label text="Enter Bill Amount" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="1" />
+                        <Button onAction="#addBill" text="Add Bill" GridPane.rowIndex="3" />
+                        <RadioButton fx:id="billPaid1" mnemonicParsing="false" selected="true" text="Paid" GridPane.halignment="LEFT" GridPane.rowIndex="2">
+                           <toggleGroup>
+                              <ToggleGroup fx:id="Bill1" />
+                           </toggleGroup>
+                        </RadioButton>
+                        <RadioButton fx:id="billNotPaid1" mnemonicParsing="false" selected="true" text="Not Paid" toggleGroup="$Bill1" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="2" />
+                        <Button mnemonicParsing="false" onAction="#billingBackButton" text="Back" GridPane.halignment="LEFT" GridPane.rowIndex="4" />
+                     </children>
+                  </GridPane>
+               </children>
+            </AnchorPane>
+            <AnchorPane fx:id="viewAppointmentControls" layoutX="10.0" layoutY="10.0" visible="false">
+               <children>
+                  <GridPane>
+                     <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                     </rowConstraints>
+                     <children>
+                        <TextField fx:id="removeIdBill1" promptText="Enter Id" />
+                        <Button mnemonicParsing="false" onAction="#removeBill" text="Remove Bill" GridPane.rowIndex="1" />
+                        <Button mnemonicParsing="false" onAction="#billingBackButton" text="Back" GridPane.rowIndex="2" />
+                        <Label text="Enter Bill Id" GridPane.columnIndex="1" />
+                     </children>
+                  </GridPane>
+               </children>
+            </AnchorPane>
+            <AnchorPane fx:id="cancelAppointmentControls" layoutX="10.0" layoutY="10.0" visible="false">
+               <children>
+                  <GridPane>
+                     <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                     </rowConstraints>
+                     <children>
+                        <TextField fx:id="removeIdBill11" promptText="Enter Id" />
                         <Button mnemonicParsing="false" onAction="#removeBill" text="Remove Bill" GridPane.rowIndex="1" />
                         <Button mnemonicParsing="false" onAction="#billingBackButton" text="Back" GridPane.rowIndex="2" />
                         <Label text="Enter Bill Id" GridPane.columnIndex="1" />
