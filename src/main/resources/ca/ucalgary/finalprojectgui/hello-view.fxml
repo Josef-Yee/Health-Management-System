@@ -26,6 +26,7 @@
                 <items>
                     <MenuItem text="Load" />
                     <MenuItem text="Save" />
+                    <MenuItem text="Save as" />
                     <MenuItem onAction="#exitApp" text="Exit" />
                 </items>
             </Menu>
@@ -53,9 +54,10 @@
             <StackPane fx:id="controlPanelStack" prefHeight="49.0" prefWidth="274.0">
                 <AnchorPane fx:id="patientControls" visible="false">
                     <VBox spacing="10.0">
-                        <Button text="Add Patient" />
-                        <Button text="View Patient" />
-                        <Button text="Remove Patient" />
+                        <Button prefHeight="25.0" prefWidth="109.0" text="Add Patient" onAction="#handleAddPatient" />
+                        <Button prefHeight="25.0" prefWidth="109.0" text="View Patients" onAction="#handleViewAllPatients" />
+                        <Button prefHeight="25.0" prefWidth="109.0" text="Remove Patient" onAction="#handleRemovePatient" />
+
                     </VBox>
                 </AnchorPane>
                 <AnchorPane fx:id="pharmacyControls" visible="false">
@@ -248,7 +250,23 @@
             </StackPane>
             <StackPane fx:id="centralPanelStack" VBox.vgrow="ALWAYS">
                 <AnchorPane fx:id="patientsPanel" visible="false">
-                    <Label layoutX="10.0" layoutY="10.0" text="Patient Panel Content" />
+                    <VBox layoutX="10.0" layoutY="10.0" spacing="10.0">
+                        <Label style="-fx-font-weight: bold; -fx-font-size: 14;" text="Patient Management" />
+                        <HBox spacing="10">
+                            <TextField fx:id="patientIdField" promptText="Enter Patient ID (for lookup)" />
+                            <Button  text="Load Patient" onAction="#handleLoadPatientById" />
+                        </HBox>
+                        <TextField fx:id="patientNameField" promptText="Name" />
+                        <TextField fx:id="patientAgeField" promptText="Age" />
+                        <TextField fx:id="patientGenderField" promptText="Gender" />
+                        <TextField fx:id="patientAddressField" promptText="Address" />
+                        <TextField fx:id="patientPhoneField" promptText="Phone Number" />
+                        <TextField fx:id="patientDiagnosisField" promptText="Diagnosis" />
+                        <HBox spacing="10">
+                            <Button  text="Update Patient" onAction="#handleUpdatePatient" />
+                            <Button  text="Clear Fields"  onAction="#handleClearPatientFields" />
+                        </HBox>
+                    </VBox>
                 </AnchorPane>
                 <AnchorPane fx:id="pharmacyPanel" visible="false">
                     <Label layoutX="10.0" layoutY="10.0" text="Pharmacy Panel Content" />
