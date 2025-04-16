@@ -925,8 +925,12 @@ public class HelloController {
             int id = Integer.parseInt(patientIdField.getText());
             Patient existing = Data.getPatient(id);
 
-            if (existing == null) {
-                statusLabel.setText("Patient not found.");
+            if (removed != null) {
+                bottomTextArea.setText("Inventory item removed:\n" + removed);
+                statusLabel.setStyle("-fx-text-fill: green;");
+                statusLabel.setText("Medicine removed: " + medicineName);
+                handleClearInventoryFields();
+            } else {
                 statusLabel.setStyle("-fx-text-fill: red;");
                 return;
             }
