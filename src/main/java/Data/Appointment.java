@@ -33,7 +33,7 @@ public class Appointment {
 
     @Override
     public String toString() {
-        return "Data.Appointment ID: " + appointmentId +
+        return "Appointment ID: " + appointmentId +
                 ", Patient: " + patientName +
                 ", Doctor ID: " + doctorId +
                 ", Date/Time: " + dateTime;

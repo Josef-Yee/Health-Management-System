@@ -27,6 +27,9 @@ public class HelloController {
     @FXML private AnchorPane addBillingControls;
     @FXML private AnchorPane viewBillingControls;
     @FXML private AnchorPane removeBillingControls;
+    @FXML private AnchorPane addAppointmentControls;
+    @FXML private AnchorPane viewAppointmentControls;
+    @FXML private AnchorPane cancelAppointmentControls;
 
     @FXML private AnchorPane patientsPanel;
     @FXML private AnchorPane pharmacyPanel;
@@ -42,7 +45,13 @@ public class HelloController {
     @FXML private TextArea bottomTextArea;
     @FXML private Label statusLabel;
     @FXML private TextField idBIll;
+    @FXML private TextField removeIdBill;
 
+    @FXML private TextField addAppointmentName;
+    @FXML private TextField addDoctorId;
+    @FXML private TextField addDateandTime;
+    @FXML private TextField removeAppointmentId;
+    @FXML private TextField viewAppointmentId;
 
     @FXML private TextField doctorIdField;
     @FXML private TextField doctorNameField;
@@ -77,6 +86,9 @@ public class HelloController {
         addBillingControls.setVisible(false);
         viewBillingControls.setVisible(false);
         removeBillingControls.setVisible(false);
+        addAppointmentControls.setVisible(false);
+        viewAppointmentControls.setVisible(false);
+        cancelAppointmentControls.setVisible(false);
         visiblePane.setVisible(true);
     }
 
@@ -150,41 +162,137 @@ public class HelloController {
         showControlPanel(removeBillingControls);
     }
     @FXML
+    public void showAddAppointmentsPanel() {
+        showMainUI();
+        showControlPanel(addAppointmentControls);
+    }
+    @FXML
+    public void showViewAppointmentsPanel() {
+        showMainUI();
+        showControlPanel(viewAppointmentControls);
+    }
+    @FXML
+    public void showCancelAppointmentsPanel() {
+        showMainUI();
+        showControlPanel(cancelAppointmentControls);
+    }
+    @FXML
+    void appointmentBackButton(ActionEvent event) {
+        showMainUI();
+        showControlPanel(appointmentControls);
+        showCentralPanel(appointmentsPanel);
+    }
+    @FXML
     void billingBackButton(ActionEvent event) {
         showMainUI();
         showControlPanel(billingControls);
         showCentralPanel(billingPanel);
     }
     @FXML
+    void addAppointment(ActionEvent event) {
+        try {
+            String name = addAppointmentName.getText();
+            int doctorID = Integer.parseInt(addDoctorId.getText());
+            String dateAndTime = addDateandTime.getText();
+// Check doctor exists
+            if (!Data.doctorMap.containsKey(doctorID)) {
+                showMessage("Doctor ID not found.", false );
+            }
+// Check for time conflict
+            for (Appointment appointment : Data.getAllAppointments()) {
+                if (appointment.getDoctorId() == doctorID && appointment.getDateTime().equalsIgnoreCase(dateAndTime)) {
+                    bottomTextArea.appendText("This doctor already has an appointment at this time.");
+                }
+            }
+            Appointment appointment = new Appointment(Data.appointmentIdCounter, doctorID, name, dateAndTime);
+            Data.storeAppointment(appointment);
+            bottomTextArea.clear();
+            bottomTextArea.appendText("Appointment booked with ID: " + Data.appointmentIdCounter++);
+        } catch (RuntimeException e) {
+            throw new RuntimeException(e);
+        }
+    }
+    @FXML
+    void viewAllAppointments(ActionEvent event) {
+        bottomTextArea.clear();
+        if (Data.getAllAppointments().isEmpty()) {
+            bottomTextArea.clear();
+            bottomTextArea.appendText("No appointments found.");
+        }
+        for (Appointment appointment : Data.getAllAppointments()) {
+            bottomTextArea.appendText(appointment.toString());
+        }
+    }
+
+    @FXML
+    void viewAppointment(ActionEvent event) {
+        try {
+            int id = Integer.parseInt(viewAppointmentId.getText());
+            Appointment appointment = Data.getAppointment(id); // assumes you have this method
+            if (appointment != null) {
+                bottomTextArea.clear();
+                bottomTextArea.appendText(appointment.toString());
+            } else {
+                bottomTextArea.clear();
+                bottomTextArea.appendText("Appointment with ID " + id + " not found.");
+            }
+        }catch(NumberFormatException e) {
+            showMessage("Please enter a valid ID.", false );
+        }
+    }
+    @FXML
+    void removeAppointment(ActionEvent event) {
+        try {
+            int id = Integer.parseInt(removeAppointmentId.getText());
+            if (Data.removeAppointment(id)) {
+                bottomTextArea.clear();
+                bottomTextArea.appendText("Appointment ID " + id + " removed.");
+            } else {
+                bottomTextArea.clear();
+                bottomTextArea.appendText("Appointment ID " + id + " not found.");
+            }
+        }catch (NumberFormatException e) {
+            showMessage("Invalid Input", false);
+        }
+    }
+    @FXML
     void addBill(ActionEvent event) {
         if (billPaid.isSelected()) {
-            int id = Integer.parseInt(addBillID.getText());
-            double amount = Double.parseDouble(addBillAmount.getText());
-            Data.storeNewBill(id, amount, true);
             try {
-                if (id < 0){
-                    throw new NumberFormatException();
+                int id = Integer.parseInt(addBillID.getText());
+                double amount = Double.parseDouble(addBillAmount.getText());
+                Data.storeNewBill(id, amount, true);
+                try {
+                    if (id < 0) {
+                        throw new NumberFormatException();
+                    }
+                } catch (NumberFormatException e) {
+                    showMessage("Invalid Bill ID", false);
                 }
-            } catch (NumberFormatException e) {
-                showMessage("Invalid Bill ID", false);
-            }
-            try {
-                if (amount < 0){
-                    throw new NumberFormatException();
+                try {
+                    if (amount < 0) {
+                        throw new NumberFormatException();
+                    }
+                } catch (NumberFormatException e) {
+                    showMessage("Bill amount cannot be negative.", false);
                 }
-            } catch (NumberFormatException e) {
-                showMessage("Bill amount cannot be negative.", false);
+                bottomTextArea.clear();
+                bottomTextArea.appendText("Bill with Id: " + id + " has been added to the system! ");
+                showMessage("Bill added succesfully.", true);
+            }catch (NumberFormatException e) {
+                showMessage("Invalid Input", false);
             }
-            bottomTextArea.clear();
-            bottomTextArea.appendText("Bill with Id: " + id + " has been added to the system! ");
-            showMessage("Bill added succesfully.", true);
         }
         else if(billNotPaid.isSelected()) {
-            int id = Integer.parseInt(addBillID.getText());
-            double amount = Double.parseDouble(addBillAmount.getText());
-            Data.storeNewBill(id, amount, false);
-            bottomTextArea.clear();
-            bottomTextArea.appendText("Bill with Id: " + id + " has been added to the system! ");
+            try {
+                int id = Integer.parseInt(addBillID.getText());
+                double amount = Double.parseDouble(addBillAmount.getText());
+                Data.storeNewBill(id, amount, false);
+                bottomTextArea.clear();
+                bottomTextArea.appendText("Bill with Id: " + id + " has been added to the system! ");
+            }catch (NumberFormatException e) {
+                showMessage("Invalid Input", false);
+            }
         }
     }
     @FXML
@@ -202,17 +310,38 @@ public class HelloController {
     }
     @FXML
     void viewIdBill(ActionEvent event) {
-        int id = Integer.parseInt(idBIll.getText());
-        bottomTextArea.clear();
-        if (Data.billsID.get(id) == null){
-            bottomTextArea.appendText("There are currently no bill registered with that ID. ");
+        try {
+            int id = Integer.parseInt(idBIll.getText());
+            bottomTextArea.clear();
+            if (Data.billsID.get(id) == null) {
+                bottomTextArea.appendText("There are currently no bill registered with that ID. ");
+            } else {
+                bottomTextArea.appendText("Id\t\tcost\t\tPaid");
+                bottomTextArea.appendText(Data.billsID.get(id).toString());
+            }
+        }catch (NumberFormatException e) {
+            showMessage("Invalid Input", false);
         }
-        else {
-            bottomTextArea.appendText("Id\t\tcost\t\tPaid");
-            bottomTextArea.appendText(Data.billsID.get(id).toString());
+    }
+    @FXML
+    void removeBill(ActionEvent event) {
+        bottomTextArea.clear();
+        try {
+            int id = Integer.parseInt(removeIdBill.getText());
+            if (removeIdBill.getText().isEmpty()) {
+                showMessage("Please Enter a valid Bill ID.", false);
+            }
+            if (Data.billsID.remove(id) != null) {
+                bottomTextArea.appendText("Bill " + id + " has been removed from the system!");
+            } else {
+                bottomTextArea.appendText("Bill not found.");
+            }
+        }catch (NumberFormatException e) {
+            showMessage("Invalid Bill ID", false);
         }
     }
     private void showMessage(String message, boolean success) {
+        statusLabel.setText("");
         statusLabel.setText(message);
         if (success) {
             statusLabel.setStyle("-fx-text-fill: green;");

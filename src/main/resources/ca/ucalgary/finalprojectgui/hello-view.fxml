@@ -50,7 +50,7 @@
     <VBox prefHeight="428.0" prefWidth="1000.0" spacing="5.0" VBox.vgrow="ALWAYS">
         <HBox fx:id="mainContentBox" spacing="20.0" visible="false" VBox.vgrow="ALWAYS">
             <padding><Insets left="10.0" right="10.0" /></padding>
-            <StackPane fx:id="controlPanelStack" prefWidth="180.0">
+            <StackPane fx:id="controlPanelStack" prefHeight="49.0" prefWidth="274.0">
                 <AnchorPane fx:id="patientControls" visible="false">
                     <VBox spacing="10.0">
                         <Button text="Add Patient" />
@@ -74,9 +74,9 @@
                 </AnchorPane>
                 <AnchorPane fx:id="appointmentControls" visible="false">
                     <VBox spacing="10.0">
-                        <Button onAction="#handleAddAppointment" prefHeight="25.0" prefWidth="139.0" text="Schedule Appointment" />
-                        <Button onAction="#handleViewAllAppointments" prefHeight="25.0" prefWidth="140.0" text="View All Appointments" />
-                        <Button onAction="#handleRemoveAppointment" prefHeight="25.0" prefWidth="141.0" text="Cancel Appointment" />
+                        <Button onAction="#showAddAppointmentsPanel" text="Schedule Appointment" />
+                  <Button layoutX="10.0" layoutY="10.0" onAction="#showViewAppointmentsPanel" text="View Appointments" />
+                        <Button onAction="#showCancelAppointmentsPanel" text="Cancel Appointment" />
                     </VBox>
                 </AnchorPane>
                 <AnchorPane fx:id="billingControls" visible="false">
@@ -143,6 +143,7 @@
                         <Button mnemonicParsing="false" onAction="#viewIdBill" prefHeight="25.0" prefWidth="205.0" text="View Id Bill" GridPane.rowIndex="1" />
                         <TextField fx:id="idBIll" promptText="Enter Bill Id" />
                         <Button mnemonicParsing="false" onAction="#viewAllBills" text="View All Bills" GridPane.rowIndex="2" />
+                        <Label text="Enter Bill Id" GridPane.columnIndex="1" GridPane.halignment="LEFT" />
                      </children>
                   </GridPane>
                </children>
@@ -161,6 +162,86 @@
                         <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                         <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                      </rowConstraints>
+                     <children>
+                        <TextField fx:id="removeIdBill" promptText="Enter Id" />
+                        <Button mnemonicParsing="false" onAction="#removeBill" text="Remove Bill" GridPane.rowIndex="1" />
+                        <Button mnemonicParsing="false" onAction="#billingBackButton" text="Back" GridPane.rowIndex="2" />
+                        <Label text="Enter Bill Id" GridPane.columnIndex="1" />
+                     </children>
+                  </GridPane>
+               </children>
+            </AnchorPane>
+            <AnchorPane fx:id="addAppointmentControls" layoutX="10.0" layoutY="10.0" prefWidth="368.0" visible="false">
+               <children>
+                  <GridPane prefHeight="150.0" prefWidth="353.0">
+                     <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                     </rowConstraints>
+                     <children>
+                        <TextField fx:id="addAppointmentName" promptText="Enter Patient Name" />
+                        <TextField fx:id="addDoctorId" promptText="Add Doctor Id" GridPane.rowIndex="1" />
+                        <TextField fx:id="addDateandTime" layoutX="10.0" layoutY="43.0" promptText="Add Date/Time" GridPane.rowIndex="2" />
+                        <Label text="Enter Patient Name" GridPane.columnIndex="1" GridPane.halignment="LEFT" />
+                        <Label text="Enter Doctor Id" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="1" />
+                        <Label layoutX="110.0" layoutY="47.0" text="Enter Date/Time" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <Button onAction="#addAppointment" text="Add Appointment" GridPane.rowIndex="3" />
+                        <Button mnemonicParsing="false" onAction="#appointmentBackButton" text="Back" GridPane.halignment="LEFT" GridPane.rowIndex="4" />
+                     </children>
+                  </GridPane>
+               </children>
+            </AnchorPane>
+            <AnchorPane fx:id="viewAppointmentControls" layoutX="10.0" layoutY="10.0" visible="false">
+               <children>
+                  <GridPane prefHeight="150.0" prefWidth="353.0">
+                     <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                     </rowConstraints>
+                     <children>
+                        <TextField fx:id="viewAppointmentId" promptText="Enter Appointment Id" />
+                        <Button mnemonicParsing="false" onAction="#viewAppointment" text="View Appointment" GridPane.rowIndex="1" />
+                        <Button layoutX="10.0" layoutY="43.0" mnemonicParsing="false" onAction="#viewAllAppointments" text="View All Appointments" GridPane.rowIndex="2" />
+                        <Button mnemonicParsing="false" onAction="#appointmentBackButton" text="Back" GridPane.rowIndex="3" />
+                        <Label text="Enter Appointment Id" GridPane.columnIndex="1" />
+                     </children>
+                  </GridPane>
+               </children>
+            </AnchorPane>
+            <AnchorPane fx:id="cancelAppointmentControls" layoutX="10.0" layoutY="10.0" visible="false">
+               <children>
+                  <GridPane prefHeight="159.0" prefWidth="353.0">
+                     <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                     </rowConstraints>
+                     <children>
+                        <TextField fx:id="removeAppointmentId" promptText="Enter Appointment" />
+                        <Button mnemonicParsing="false" onAction="#removeAppointment" text="Remove Appointment" GridPane.rowIndex="1" />
+                        <Button mnemonicParsing="false" onAction="#appointmentBackButton" text="Back" GridPane.rowIndex="2" />
+                        <Label text="Enter Appointment ID" GridPane.columnIndex="1" />
+                     </children>
                   </GridPane>
                </children>
             </AnchorPane>
@@ -186,20 +267,8 @@
                     </VBox>
                 </AnchorPane>
                 <AnchorPane fx:id="appointmentsPanel" visible="false">
-                    <VBox layoutX="10.0" layoutY="10.0" spacing="10.0">
-                        <Label style="-fx-font-weight: bold;" text="Appointment Details" />
-                        <TextField fx:id="appointmentIdField" promptText="Appointment ID" />
-                        <TextField fx:id="appointmentDoctorIdField" promptText="Doctor ID" />
-                        <TextField fx:id="appointmentPatientNameField" promptText="Patient Name" />
-                        <TextField fx:id="appointmentDateTimeField" promptText="Date and Time (e.g., 2025-04-16 10:00AM)" />
-                        <HBox spacing="10">
-                            <Button onAction="#handleLoadAppointmentById" text="Load by ID" />
-                            <Button onAction="#handleUpdateAppointment" text="Update Appointment" />
-                            <Button onAction="#handleClearAppointmentFields" text="Clear Fields" />
-                        </HBox>
-                    </VBox>
+                    <Label layoutX="10.0" layoutY="10.0" text="Appointments Panel Content" />
                 </AnchorPane>
-
                 <AnchorPane fx:id="billingPanel" visible="false">
                     <Label layoutX="10.0" layoutY="10.0" text="Billing Panel Content" />
                 </AnchorPane>
