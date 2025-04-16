@@ -14,8 +14,17 @@ import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
+import javafx.stage.FileChooser;
+
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 
 public class HelloController {
+
+    private File currentSaveFile;
+
 
     @FXML private AnchorPane welcomePane;
     @FXML private HBox mainContentBox;
@@ -835,9 +844,8 @@ public class HelloController {
             String phone = patientPhoneField.getText();
             String diagnosis = patientDiagnosisField.getText();
 
-            // Create updated patient and replace
             Patient updated = new Patient(name, age, gender, address, phone, diagnosis, id);
-            Data.patientsID.put(id, updated); // Replace in the map
+            Data.patientsID.put(id, updated);
 
             statusLabel.setText("Patient updated.");
             statusLabel.setStyle("-fx-text-fill: green;");
@@ -849,11 +857,62 @@ public class HelloController {
         }
     }
 
+    @FXML
+    private void handleSaveAllCSV() {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Save All Data");
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("CSV Files", "*.csv"));
+
+        File file = fileChooser.showSaveDialog(statusLabel.getScene().getWindow());
+        if (file != null) {
+            try {
+                Data.saveEverythingToCSV(file);
+                currentSaveFile = file;
+                statusLabel.setText("All data saved successfully!");
+            } catch (Exception e) {
+                statusLabel.setText("Error saving data.");
+            }
+        }
+    }
+    @FXML
+    private void handleSave() {
+        if (currentSaveFile == null) {
+            handleSaveAllCSV();
+        } else {
+            Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
+            confirm.setHeaderText("Overwrite " + currentSaveFile.getName() + "?");
+            confirm.setContentText("Do you want to save changes to this file?");
+            confirm.showAndWait();
+
+            if (confirm.getResult() == ButtonType.OK) {
+                Data.saveEverythingToCSV(currentSaveFile);
+                statusLabel.setStyle("-fx-text-fill: green;");
+                statusLabel.setText("Saved to: " + currentSaveFile.getName());
+            } else {
+                statusLabel.setStyle("-fx-text-fill: black;");
+                statusLabel.setText("Save cancelled.");
+            }
+        }
+    }
 
 
+    @FXML
+    private void handleLoadAllCSV() {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Load All Data");
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("CSV Files", "*.csv"));
 
-
-
+        File file = fileChooser.showOpenDialog(statusLabel.getScene().getWindow());
+        if (file != null) {
+            try {
+                Data.loadEverythingFromCSV(file);
+                currentSaveFile = file;
+                statusLabel.setText("Data loaded successfully!");
+            } catch (Exception e) {
+                statusLabel.setText("Error loading data.");
+            }
+        }
+    }
 
 
 
