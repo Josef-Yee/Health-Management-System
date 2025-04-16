@@ -274,6 +274,50 @@ public class Data {
         }
     }
 
+    public static boolean addPatient(String name, int age, String gender, String address, String phoneNumber, String diagnosis, int id) {
+        // Check if patient already exists with the given ID
+        if (!patientExists(id)) {
+            // If the patient does not exist, create a new Patient object
+            Patient newPatient = new Patient(name, age, gender, address, phoneNumber, diagnosis, id);
+
+            // Add the new patient to the patients list and map
+            patients.add(newPatient);
+            patientsID.put(id, newPatient);
+
+            // Return true to indicate that the patient was added successfully
+            return true;
+        } else {
+            // If the patient already exists, return false to indicate it was not added
+            return false;
+        }
+    }
+
+    public static boolean removePatient(int id) {
+        if (patientExists(id)) {
+            // Remove the patient from the patients list
+            Patient patient = patientsID.get(id);
+            patients.remove(patient);
+
+            // Remove the patient from the patientsID map
+            patientsID.remove(id);
+
+            // Return true to indicate that the patient was removed successfully
+            return true;
+        } else {
+            // Return false if the patient with the given ID does not exist
+            return false;
+        }
+    }
+
+
+    public void addInventory(Inventory inventory) {
+        try {
+            inventory.wait(inventory.getQuantity());
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     // Remove an inventory item
     public static boolean removeInventoryItem(String medicine) {
         if (inventory.containsKey(medicine)) {
