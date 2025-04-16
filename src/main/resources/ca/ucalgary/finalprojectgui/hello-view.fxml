@@ -24,9 +24,9 @@
         <menus>
             <Menu text="File">
                 <items>
-                    <MenuItem text="Load" />
-                    <MenuItem text="Save" />
-                    <MenuItem text="Save as" />
+                    <MenuItem text="Load" onAction="#handleLoadAllCSV"/>
+                    <MenuItem text="Save" onAction="#handleSave" />
+                    <MenuItem text="Save as"  onAction="#handleSaveAllCSV"/>
                     <MenuItem onAction="#exitApp" text="Exit" />
                 </items>
             </Menu>

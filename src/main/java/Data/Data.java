@@ -66,10 +66,9 @@ public class Data {
         }
         return temp;
     }
-
-    // Checks if the patient exists
-    private static boolean checkPatientExists(int id) {
-        return patientExists(id);
+    //gets the patient id
+    public static Patient getPatient(int id){
+        return patientsID.get(id);
     }
     //checks if patient exists
     public static boolean patientExists(int id){
@@ -260,90 +259,6 @@ public class Data {
         }
     }
 
-
-    // Add new inventory item or update an existing one
-    public static boolean addInventoryItem(String medicine, int amount) {
-        if (inventory.containsKey(medicine)) {
-            // Update the existing inventory
-            int currentAmount = inventory.get(medicine);
-            inventory.put(medicine, currentAmount + amount);
-            return false; // Returning false to indicate an update
-        } else {
-            inventory.put(medicine, amount); // Add new item
-            return true; // Added new item
-        }
-    }
-
-    public static boolean addPatient(String name, int age, String gender, String address, String phoneNumber, String diagnosis, int id) {
-        // Check if patient already exists with the given ID
-        if (!patientExists(id)) {
-            // If the patient does not exist, create a new Patient object
-            Patient newPatient = new Patient(name, age, gender, address, phoneNumber, diagnosis, id);
-
-            // Add the new patient to the patients list and map
-            patients.add(newPatient);
-            patientsID.put(id, newPatient);
-
-            // Return true to indicate that the patient was added successfully
-            return true;
-        } else {
-            // If the patient already exists, return false to indicate it was not added
-            return false;
-        }
-    }
-
-    public static boolean removePatient(int id) {
-        if (patientExists(id)) {
-            // Remove the patient from the patients list
-            Patient patient = patientsID.get(id);
-            patients.remove(patient);
-
-            // Remove the patient from the patientsID map
-            patientsID.remove(id);
-
-            // Return true to indicate that the patient was removed successfully
-            return true;
-        } else {
-            // Return false if the patient with the given ID does not exist
-            return false;
-        }
-    }
-
-    public static void storeInventory(Data.Inventory inventory) {
-    }
-
-
-
-    public static void addInventory(Inventory inventoryItem) {
-        String medicine = inventoryItem.getMedicine();
-        int quantity = inventoryItem.getQuantity();
-
-        inventory.put(medicine, inventory.getOrDefault(medicine, 0) + quantity);
-    }
-
-    // Remove an inventory item
-    public static boolean removeInventoryItem(String medicine) {
-        if (inventory.containsKey(medicine)) {
-            inventory.remove(medicine);
-            return true; // Successfully removed
-        }
-        return false; // Item doesn't exist
-    }
-
-    // Check if an inventory item exists
-    public static boolean inventoryExists(String medicine) {
-        return inventory.containsKey(medicine);
-    }
-
-    // Get the quantity of a medicine
-    public static int getInventoryQuantity(String medicine) {
-        return inventory.getOrDefault(medicine, 0);
-    }
-
-    // List all inventory items
-    public static HashMap<String, Integer> getAllInventoryItems() {
-        return inventory; // Return the entire inventory
-    }
 
 
 }

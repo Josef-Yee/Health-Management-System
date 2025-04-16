@@ -17,35 +17,8 @@ import javafx.scene.layout.StackPane;
 
 public class HelloController {
 
-    @FXML
-    private AnchorPane welcomePane;
-    @FXML
-    private HBox mainContentBox;
-
-    @FXML
-    private AnchorPane patientControls;
-    @FXML
-    private AnchorPane pharmacyControls;
-    @FXML
-    private AnchorPane doctorControls;
-    @FXML
-    private AnchorPane appointmentControls;
-    @FXML
-    private AnchorPane StaffControls;
-    @FXML
-    private AnchorPane billingControls;
-    @FXML
-    private AnchorPane addBillingControls;
-    @FXML
-    private AnchorPane viewBillingControls;
-    @FXML
-    private AnchorPane removeBillingControls;
-    @FXML
-    private AnchorPane addAppointmentControls;
-    @FXML
-    private AnchorPane viewAppointmentControls;
-    @FXML
-    private AnchorPane cancelAppointmentControls;
+    @FXML private AnchorPane welcomePane;
+    @FXML private HBox mainContentBox;
 
     @FXML private AnchorPane patientControls;
     @FXML private AnchorPane pharmacyControls;
@@ -795,68 +768,10 @@ public class HelloController {
                 statusLabel.setStyle("-fx-text-fill: red;");
             }
         } catch (NumberFormatException e) {
-            statusLabel.setText("Invalid patient ID.");
+            statusLabel.setText("Invalid ID.");
             statusLabel.setStyle("-fx-text-fill: red;");
         }
     }
-
-    @FXML
-    private void handleUpdatePatient() {
-        try {
-            int id = Integer.parseInt(patientIdField.getText());
-            String name = patientNameField.getText();
-            int age = Integer.parseInt(patientAgeField.getText());
-            String gender = patientGenderField.getText();
-            String address = patientAddressField.getText();
-            String phone = patientPhoneField.getText();
-            String diagnosis = patientDiagnosisField.getText();
-
-            if (!Data.patientExists(id)) {
-                statusLabel.setText("Patient ID not found.");
-                statusLabel.setStyle("-fx-text-fill: red;");
-                return;
-            }
-
-            Patient updated = new Patient(name, age, gender, address, phone, diagnosis, id);
-            Data.patientsID.put(id, updated); // Replace in the map
-
-            statusLabel.setText("Patient updated.");
-            statusLabel.setStyle("-fx-text-fill: green;");
-            bottomTextArea.setText("Updated Patient:\n" + updated);
-
-        } catch (Exception e) {
-            statusLabel.setText("Error updating patient.");
-            statusLabel.setStyle("-fx-text-fill: red;");
-        }
-    }
-
-    @FXML
-    private void handleLoadPatientById() {
-        try {
-            int id = Integer.parseInt(patientIdField.getText());
-            Patient p = Data.getPatient(id);
-
-            if (p != null) {
-                patientNameField.setText(p.getName());
-                patientAgeField.setText(String.valueOf(p.getAge()));
-                patientGenderField.setText(p.getGender());
-                patientAddressField.setText(p.getAddress());
-                patientPhoneField.setText(p.getPhoneNumber());
-                patientDiagnosisField.setText(p.getDiagnosis());
-
-                bottomTextArea.setText("Patient loaded:\n" + p);
-                statusLabel.setText("Patient loaded.");
-                statusLabel.setStyle("-fx-text-fill: green;");
-            } else {
-                statusLabel.setText("Patient not found.");
-                statusLabel.setStyle("-fx-text-fill: red;");
-            }
-        } catch (Exception e) {
-            statusLabel.setText("Invalid patient ID.");
-            statusLabel.setStyle("-fx-text-fill: red;");
-        }
-    }
-
     @FXML
     private void handleViewAllPatients() {
         var all = Data.getAllPatients();
@@ -876,16 +791,6 @@ public class HelloController {
         statusLabel.setStyle("-fx-text-fill: black;");
         statusLabel.setText("Viewing all patients.");
     }
-
-
-
-    @FXML
-    private void handleClearInventoryFields() {
-        inventoryNameField.clear();
-        inventoryQuantityField.clear();
-        bottomTextArea.clear();
-    }
-
     @FXML
     private void handleLoadPatientById() {
         try {
@@ -906,14 +811,6 @@ public class HelloController {
                 statusLabel.setText("Patient not found.");
                 statusLabel.setStyle("-fx-text-fill: red;");
             }
-
-            Inventory inventory = new Inventory(medicineName, quantity);
-            Data.storeInventory(inventory);
-
-            statusLabel.setStyle("-fx-text-fill: green;");
-            statusLabel.setText("Medicine added: " + medicineName);
-            bottomTextArea.setText("New inventory item:\n" + inventory);
-
         } catch (NumberFormatException e) {
             statusLabel.setText("Invalid ID.");
             statusLabel.setStyle("-fx-text-fill: red;");
@@ -925,12 +822,8 @@ public class HelloController {
             int id = Integer.parseInt(patientIdField.getText());
             Patient existing = Data.getPatient(id);
 
-            if (removed != null) {
-                bottomTextArea.setText("Inventory item removed:\n" + removed);
-                statusLabel.setStyle("-fx-text-fill: green;");
-                statusLabel.setText("Medicine removed: " + medicineName);
-                handleClearInventoryFields();
-            } else {
+            if (existing == null) {
+                statusLabel.setText("Patient not found.");
                 statusLabel.setStyle("-fx-text-fill: red;");
                 return;
             }
