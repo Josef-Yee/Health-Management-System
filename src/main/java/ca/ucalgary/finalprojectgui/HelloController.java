@@ -4,6 +4,7 @@ import Data.Billing;
 import Data.Staff;
 import Data.Data;
 import Data.Doctor;
+import Data.Appointment;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -47,9 +48,17 @@ public class HelloController {
     @FXML private TextField doctorNameField;
     @FXML private TextField doctorSpecializationField;
 
+    @FXML private TextField appointmentIdField;
+    @FXML private TextField appointmentDoctorIdField;
+    @FXML private TextField appointmentPatientNameField;
+    @FXML private TextField appointmentDateTimeField;
+
+
     @FXML private TextField staffIdField;
     @FXML private TextField staffNameField;
     @FXML private TextField staffRoleField;
+
+
 
 
 
@@ -239,6 +248,7 @@ public class HelloController {
         String role = staffRoleField.getText();
 
         if (name.isEmpty() || role.isEmpty()) {
+            statusLabel.setStyle("-fx-text-fill: red;");
             statusLabel.setText("Please enter both name and role.");
             return;
         }
@@ -261,7 +271,9 @@ public class HelloController {
     @FXML
     private void handleViewAllStaff() {
         if (Data.staffMap.isEmpty()) {
+            statusLabel.setStyle("-fx-text-fill: black;");
             bottomTextArea.setText("No staff in system.");
+            statusLabel.setText("Viewing all Staff members.");
             return;
         }
 
@@ -273,7 +285,8 @@ public class HelloController {
                     .append("\n");
         }
 
-        statusLabel.setText(" Veiwing all the staff");
+        statusLabel.setStyle("-fx-text-fill: black;");
+        statusLabel.setText("Viewing all Staff members.");
         bottomTextArea.setText(sb.toString());
     }
     @FXML
@@ -374,7 +387,6 @@ public class HelloController {
                 handleClearDoctorFields();
             } else {
                 statusLabel.setStyle("-fx-text-fill: red;");
-                statusLabel.setStyle("-fx-text-fill: red;");
                 statusLabel.setText(" Doctor not found with ID: " + id);
             }
         } catch (NumberFormatException e) {
@@ -387,7 +399,9 @@ public class HelloController {
         var all = Data.getAllDoctors();
 
         if (all.isEmpty()) {
+            statusLabel.setStyle("-fx-text-fill: black;");
             bottomTextArea.setText("No doctors in system.");
+            statusLabel.setText("Viewing all doctors");
             return;
         }
 
@@ -396,6 +410,7 @@ public class HelloController {
             sb.append(d.toString()).append("\n");
         }
         bottomTextArea.setText(sb.toString());
+        statusLabel.setStyle("-fx-text-fill: black;");
         statusLabel.setText("Viewing all doctors");
     }
     @FXML
@@ -444,4 +459,126 @@ public class HelloController {
             statusLabel.setText("Invalid ID.");
         }
     }
+
+    @FXML
+    private void handleClearAppointmentFields() {
+        appointmentIdField.clear();
+        appointmentDoctorIdField.clear();
+        appointmentPatientNameField.clear();
+        appointmentDateTimeField.clear();
+        bottomTextArea.clear();
+    }
+    @FXML
+    private void handleAddAppointment() {
+        try {
+            int doctorId = Integer.parseInt(appointmentDoctorIdField.getText());
+            String patientName = appointmentPatientNameField.getText();
+            String dateTime = appointmentDateTimeField.getText();
+
+            int id = Data.appointmentIdCounter++;
+            Appointment appointment = new Appointment(id, doctorId, patientName, dateTime);
+            Data.storeAppointment(appointment);
+
+            statusLabel.setText("Appointment added with ID: " + id);
+            statusLabel.setStyle("-fx-text-fill: green;");
+            bottomTextArea.setText("New Appointment:\n" + appointment);
+
+            handleClearAppointmentFields();
+
+        } catch (Exception e) {
+            statusLabel.setText("Failed to add appointment.");
+            statusLabel.setStyle("-fx-text-fill: red;");
+        }
+    }
+    @FXML
+    private void handleRemoveAppointment() {
+        try {
+            int id = Integer.parseInt(appointmentIdField.getText());
+            if (Data.removeAppointment(id)) {
+                statusLabel.setText("Appointment removed.");
+                statusLabel.setStyle("-fx-text-fill: green;");
+                bottomTextArea.setText("Removed appointment with ID: " + id);
+                handleClearAppointmentFields();
+            } else {
+                statusLabel.setText("Appointment not found.");
+                statusLabel.setStyle("-fx-text-fill: red;");
+            }
+        } catch (NumberFormatException e) {
+            statusLabel.setText("Invalid appointment ID.");
+            statusLabel.setStyle("-fx-text-fill: red;");
+        }
+    }
+    @FXML
+    private void handleViewAllAppointments() {
+        var all = Data.getAllAppointments();
+
+        if (all.isEmpty()) {
+            statusLabel.setStyle("-fx-text-fill: black;");
+            bottomTextArea.setText("No appointments in system.");
+            statusLabel.setText("No appointments to show.");
+            return;
+        }
+
+        StringBuilder sb = new StringBuilder("Appointments:\n\n");
+        for (Appointment a : all) {
+            sb.append(a.toString()).append("\n");
+        }
+
+        bottomTextArea.setText(sb.toString());
+        statusLabel.setStyle("-fx-text-fill: black;");
+        statusLabel.setText("Viewing all appointments.");
+    }
+    @FXML
+    private void handleLoadAppointmentById() {
+        try {
+            int id = Integer.parseInt(appointmentIdField.getText());
+            Appointment a = Data.getAppointment(id);
+
+            if (a != null) {
+                appointmentDoctorIdField.setText(String.valueOf(a.getDoctorId()));
+                appointmentPatientNameField.setText(a.getPatientName());
+                appointmentDateTimeField.setText(a.getDateTime());
+                bottomTextArea.setText("Appointment loaded:\n" + a);
+                statusLabel.setText("Appointment loaded.");
+            } else {
+                statusLabel.setText("Appointment not found.");
+                statusLabel.setStyle("-fx-text-fill: red;");
+            }
+        } catch (Exception e) {
+            statusLabel.setText("Invalid appointment ID.");
+            statusLabel.setStyle("-fx-text-fill: red;");
+        }
+    }
+    @FXML
+    private void handleUpdateAppointment() {
+        try {
+            int id = Integer.parseInt(appointmentIdField.getText());
+            int doctorId = Integer.parseInt(appointmentDoctorIdField.getText());
+            String patientName = appointmentPatientNameField.getText();
+            String dateTime = appointmentDateTimeField.getText();
+
+            if (!Data.appointmentExists(id)) {
+                statusLabel.setText("Appointment ID not found.");
+                statusLabel.setStyle("-fx-text-fill: red;");
+                return;
+            }
+
+            Appointment updated = new Appointment(id, doctorId, patientName, dateTime);
+            Data.storeAppointment(updated);
+
+            statusLabel.setText("Appointment updated.");
+            statusLabel.setStyle("-fx-text-fill: green;");
+            bottomTextArea.setText("Updated Appointment:\n" + updated);
+
+        } catch (Exception e) {
+            statusLabel.setText("Error updating appointment.");
+            statusLabel.setStyle("-fx-text-fill: red;");
+        }
+    }
+
+
+
+
+
+
 }

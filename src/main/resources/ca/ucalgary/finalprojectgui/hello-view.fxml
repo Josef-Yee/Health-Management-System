@@ -74,8 +74,9 @@
                 </AnchorPane>
                 <AnchorPane fx:id="appointmentControls" visible="false">
                     <VBox spacing="10.0">
-                        <Button text="Schedule Appointment" />
-                        <Button text="Cancel Appointment" />
+                        <Button onAction="#handleAddAppointment" prefHeight="25.0" prefWidth="139.0" text="Schedule Appointment" />
+                        <Button onAction="#handleViewAllAppointments" prefHeight="25.0" prefWidth="140.0" text="View All Appointments" />
+                        <Button onAction="#handleRemoveAppointment" prefHeight="25.0" prefWidth="141.0" text="Cancel Appointment" />
                     </VBox>
                 </AnchorPane>
                 <AnchorPane fx:id="billingControls" visible="false">
@@ -185,8 +186,20 @@
                     </VBox>
                 </AnchorPane>
                 <AnchorPane fx:id="appointmentsPanel" visible="false">
-                    <Label layoutX="10.0" layoutY="10.0" text="Appointments Panel Content" />
+                    <VBox layoutX="10.0" layoutY="10.0" spacing="10.0">
+                        <Label style="-fx-font-weight: bold;" text="Appointment Details" />
+                        <TextField fx:id="appointmentIdField" promptText="Appointment ID" />
+                        <TextField fx:id="appointmentDoctorIdField" promptText="Doctor ID" />
+                        <TextField fx:id="appointmentPatientNameField" promptText="Patient Name" />
+                        <TextField fx:id="appointmentDateTimeField" promptText="Date and Time (e.g., 2025-04-16 10:00AM)" />
+                        <HBox spacing="10">
+                            <Button onAction="#handleLoadAppointmentById" text="Load by ID" />
+                            <Button onAction="#handleUpdateAppointment" text="Update Appointment" />
+                            <Button onAction="#handleClearAppointmentFields" text="Clear Fields" />
+                        </HBox>
+                    </VBox>
                 </AnchorPane>
+
                 <AnchorPane fx:id="billingPanel" visible="false">
                     <Label layoutX="10.0" layoutY="10.0" text="Billing Panel Content" />
                 </AnchorPane>
