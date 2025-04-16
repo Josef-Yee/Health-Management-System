@@ -50,6 +50,8 @@ public class HelloController {
     @FXML private TextField addAppointmentName;
     @FXML private TextField addDoctorId;
     @FXML private TextField addDateandTime;
+    @FXML private TextField removeAppointmentId;
+
 
     @FXML private TextField doctorIdField;
     @FXML private TextField doctorNameField;
@@ -197,9 +199,38 @@ public class HelloController {
             Appointment appointment = new Appointment(Data.appointmentIdCounter, doctorID, name, dateAndTime);
             Data.storeAppointment(appointment);
             bottomTextArea.clear();
-            bottomTextArea.appendText("Data.Appointment booked with ID: " + Data.appointmentIdCounter++);
+            bottomTextArea.appendText("Appointment booked with ID: " + Data.appointmentIdCounter++);
         } catch (RuntimeException e) {
             throw new RuntimeException(e);
+        }
+    }
+    @FXML
+    void viewAllAppointments(ActionEvent event) {
+        bottomTextArea.clear();
+        if (Data.getAllAppointments().isEmpty()) {
+            bottomTextArea.clear();
+            bottomTextArea.appendText("No appointments found.");
+        }
+        for (Appointment appointment : Data.getAllAppointments()) {
+            bottomTextArea.appendText(appointment.toString());
+        }
+    }
+
+    @FXML
+    void viewAppointment(ActionEvent event) {
+
+    }
+    @FXML
+    void removeAppointment(ActionEvent event) {
+        try {
+            int id = Integer.parseInt(removeAppointmentId.getText());
+            if (Data.removeAppointment(id)) {
+                System.out.println("Data.Appointment cancelled.");
+            } else {
+                System.out.println("Data.Appointment ID not found.");
+            }
+        }catch (NumberFormatException e) {
+            showMessage("Invalid Input", false);
         }
     }
     @FXML
