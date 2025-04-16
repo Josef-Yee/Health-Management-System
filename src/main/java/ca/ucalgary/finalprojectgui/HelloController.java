@@ -225,9 +225,11 @@ public class HelloController {
         try {
             int id = Integer.parseInt(removeAppointmentId.getText());
             if (Data.removeAppointment(id)) {
-                System.out.println("Data.Appointment cancelled.");
+                bottomTextArea.clear();
+                bottomTextArea.appendText("Appointment ID " + id + " removed.");
             } else {
-                System.out.println("Data.Appointment ID not found.");
+                bottomTextArea.clear();
+                bottomTextArea.appendText("Appointment ID " + id + " not found.");
             }
         }catch (NumberFormatException e) {
             showMessage("Invalid Input", false);
