@@ -5,6 +5,8 @@ import Data.Staff;
 import Data.Data;
 import Data.Doctor;
 import Data.Appointment;
+import Data.Patient;
+
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -62,6 +64,13 @@ public class HelloController {
     @FXML private TextField appointmentPatientNameField;
     @FXML private TextField appointmentDateTimeField;
 
+    @FXML private TextField patientIdField;
+    @FXML private TextField patientNameField;
+    @FXML private TextField patientAgeField;
+    @FXML private TextField patientGenderField;
+    @FXML private TextField patientAddressField;
+    @FXML private TextField patientPhoneField;
+    @FXML private TextField patientDiagnosisField;
 
     @FXML private TextField staffIdField;
     @FXML private TextField staffNameField;
@@ -704,6 +713,147 @@ public class HelloController {
             statusLabel.setStyle("-fx-text-fill: red;");
         }
     }
+
+
+
+    @FXML
+    private void handleClearPatientFields() {
+        patientIdField.clear();
+        patientNameField.clear();
+        patientAgeField.clear();
+        patientGenderField.clear();
+        patientAddressField.clear();
+        patientPhoneField.clear();
+        patientDiagnosisField.clear();
+        bottomTextArea.clear();
+    }
+    @FXML
+    private void handleAddPatient() {
+        try {
+            String name = patientNameField.getText();
+            int age = Integer.parseInt(patientAgeField.getText());
+            String gender = patientGenderField.getText();
+            String address = patientAddressField.getText();
+            String phone = patientPhoneField.getText();
+            String diagnosis = patientDiagnosisField.getText();
+
+            int id = Data.patientIdCounter++;
+
+            boolean added = Data.addPatient(name, age, gender, address, phone, diagnosis, id);
+
+            if (added) {
+                statusLabel.setText("Patient added.");
+                statusLabel.setStyle("-fx-text-fill: green;");
+                bottomTextArea.setText("Patient added:\nID: " + id + "\nName: " + name);
+            } else {
+                statusLabel.setText("Patient ID already exists.");
+                statusLabel.setStyle("-fx-text-fill: red;");
+            }
+        } catch (Exception e) {
+            statusLabel.setText("Error adding patient.");
+            statusLabel.setStyle("-fx-text-fill: red;");
+        }
+    }
+    @FXML
+    private void handleRemovePatient() {
+        try {
+            int id = Integer.parseInt(patientIdField.getText());
+            if (Data.patientsID.remove(id) != null) {
+                statusLabel.setText("Patient removed.");
+                statusLabel.setStyle("-fx-text-fill: green;");
+                bottomTextArea.setText("Patient with ID " + id + " removed.");
+                handleClearPatientFields();
+            } else {
+                statusLabel.setText("No patient found with ID.");
+                statusLabel.setStyle("-fx-text-fill: red;");
+            }
+        } catch (NumberFormatException e) {
+            statusLabel.setText("Invalid ID.");
+            statusLabel.setStyle("-fx-text-fill: red;");
+        }
+    }
+    @FXML
+    private void handleViewAllPatients() {
+        var all = Data.getAllPatients();
+
+        if (all.isEmpty()) {
+            statusLabel.setStyle("-fx-text-fill: black;");
+            bottomTextArea.setText("No Patients in system.");
+            statusLabel.setText("No Patients to show.");
+            return;
+        }
+        StringBuilder sb = new StringBuilder("All Patients:\n\n");
+        for (Patient p : Data.getAllPatients()) {
+            sb.append(p).append("\n");
+        }
+
+        bottomTextArea.setText(sb.toString());
+        statusLabel.setStyle("-fx-text-fill: black;");
+        statusLabel.setText("Viewing all patients.");
+    }
+    @FXML
+    private void handleLoadPatientById() {
+        try {
+            int id = Integer.parseInt(patientIdField.getText());
+            Patient patient = Data.getPatient(id);
+
+            if (patient != null) {
+                patientNameField.setText(patient.getName());
+                patientAgeField.setText(String.valueOf(patient.getAge()));
+                patientGenderField.setText(patient.getGender());
+                patientAddressField.setText(patient.getAddress());
+                patientPhoneField.setText(patient.getPhoneNumber());
+                patientDiagnosisField.setText(patient.getDiagnosis());
+
+                statusLabel.setText("Patient loaded.");
+                bottomTextArea.setText("Patient loaded:\n" + patient);
+            } else {
+                statusLabel.setText("Patient not found.");
+                statusLabel.setStyle("-fx-text-fill: red;");
+            }
+        } catch (NumberFormatException e) {
+            statusLabel.setText("Invalid ID.");
+            statusLabel.setStyle("-fx-text-fill: red;");
+        }
+    }
+    @FXML
+    private void handleUpdatePatient() {
+        try {
+            int id = Integer.parseInt(patientIdField.getText());
+            Patient existing = Data.getPatient(id);
+
+            if (existing == null) {
+                statusLabel.setText("Patient not found.");
+                statusLabel.setStyle("-fx-text-fill: red;");
+                return;
+            }
+
+            String name = patientNameField.getText();
+            int age = Integer.parseInt(patientAgeField.getText());
+            String gender = patientGenderField.getText();
+            String address = patientAddressField.getText();
+            String phone = patientPhoneField.getText();
+            String diagnosis = patientDiagnosisField.getText();
+
+            // Create updated patient and replace
+            Patient updated = new Patient(name, age, gender, address, phone, diagnosis, id);
+            Data.patientsID.put(id, updated); // Replace in the map
+
+            statusLabel.setText("Patient updated.");
+            statusLabel.setStyle("-fx-text-fill: green;");
+            bottomTextArea.setText("Patient updated:\n" + updated);
+
+        } catch (NumberFormatException e) {
+            statusLabel.setText("Invalid ID or input.");
+            statusLabel.setStyle("-fx-text-fill: red;");
+        }
+    }
+
+
+
+
+
+
 
 
 

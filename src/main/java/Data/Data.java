@@ -12,6 +12,8 @@ public class Data {
 
     private static final ArrayList<Patient> patients = new ArrayList<>();
     public static final HashMap<Integer, Patient> patientsID = new HashMap<>();
+    public static int patientIdCounter = 1;
+
 
     public static HashMap<Integer, Appointment> appointments = new HashMap<>();
     public static int appointmentIdCounter = 1;
