@@ -66,9 +66,10 @@ public class Data {
         }
         return temp;
     }
-    //gets the patient id
-    public static Patient getPatient(int id){
-        return patientsID.get(id);
+
+    // Checks if the patient exists
+    private static boolean checkPatientExists(int id) {
+        return patientExists(id);
     }
     //checks if patient exists
     public static boolean patientExists(int id){
