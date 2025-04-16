@@ -876,6 +876,16 @@ public class HelloController {
         statusLabel.setStyle("-fx-text-fill: black;");
         statusLabel.setText("Viewing all patients.");
     }
+
+
+
+    @FXML
+    private void handleClearInventoryFields() {
+        inventoryNameField.clear();
+        inventoryQuantityField.clear();
+        bottomTextArea.clear();
+    }
+
     @FXML
     private void handleLoadPatientById() {
         try {
