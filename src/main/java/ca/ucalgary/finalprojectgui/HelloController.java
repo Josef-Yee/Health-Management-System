@@ -906,6 +906,14 @@ public class HelloController {
                 statusLabel.setText("Patient not found.");
                 statusLabel.setStyle("-fx-text-fill: red;");
             }
+
+            Inventory inventory = new Inventory(medicineName, quantity);
+            Data.storeInventory(inventory);
+
+            statusLabel.setStyle("-fx-text-fill: green;");
+            statusLabel.setText("Medicine added: " + medicineName);
+            bottomTextArea.setText("New inventory item:\n" + inventory);
+
         } catch (NumberFormatException e) {
             statusLabel.setText("Invalid ID.");
             statusLabel.setStyle("-fx-text-fill: red;");
