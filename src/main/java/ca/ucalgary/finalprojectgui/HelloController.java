@@ -51,7 +51,7 @@ public class HelloController {
     @FXML private TextField addDoctorId;
     @FXML private TextField addDateandTime;
     @FXML private TextField removeAppointmentId;
-
+    @FXML private TextField viewAppointmentId;
 
     @FXML private TextField doctorIdField;
     @FXML private TextField doctorNameField;
@@ -218,7 +218,19 @@ public class HelloController {
 
     @FXML
     void viewAppointment(ActionEvent event) {
-
+        try {
+            int id = Integer.parseInt(viewAppointmentId.getText());
+            Appointment appointment = Data.getAppointment(id); // assumes you have this method
+            if (appointment != null) {
+                bottomTextArea.clear();
+                bottomTextArea.appendText(appointment.toString());
+            } else {
+                bottomTextArea.clear();
+                bottomTextArea.appendText("Appointment with ID " + id + " not found.");
+            }
+        }catch(NumberFormatException e) {
+            showMessage("Please enter a valid ID.", false );
+        }
     }
     @FXML
     void removeAppointment(ActionEvent event) {
