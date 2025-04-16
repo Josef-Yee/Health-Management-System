@@ -5,6 +5,7 @@ public class Inventory {
     private String medicine;
     private int quantity;
 
+    // Constructor
     public Inventory(String medicine, int quantity) {
         this.medicine = medicine;
         this.quantity = quantity;
