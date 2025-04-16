@@ -913,6 +913,13 @@ public class HelloController {
             }
         }
     }
+    public void setStatus(String message, boolean success) {
+        statusLabel.setText(message);
+        statusLabel.setStyle(success ? "-fx-text-fill: green;" : "-fx-text-fill: red;");
+    }
+    public void setCurrentSaveFile(File file) {
+        this.currentSaveFile = file;
+    }
 
 
 
