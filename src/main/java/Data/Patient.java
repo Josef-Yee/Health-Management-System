@@ -67,6 +67,19 @@ public class Patient {
 
     @Override
     public String toString() {
-        return name + "\t\t" + address + "\t\t" + gender + "\t\t" + age + "\t\t" + phoneNumber + "\t\t" + diagnosis + "\t\t" + id;
+        return "Patient ID: " + id +
+                ", Name: " + name +
+                ", Age: " + age +
+                ", Gender: " + gender +
+                ", Address: " + address +
+                ", Phone: " + phoneNumber +
+                ", Diagnosis: " + diagnosis;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Patient patient)) return false;
+        return id == patient.id;
     }
 }
