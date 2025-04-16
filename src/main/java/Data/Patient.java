@@ -2,8 +2,13 @@ package Data;
 
 public class Patient {
 
-    private String name, address, phoneNumber, gender, diagnosis;
-    private int age, id;
+    private String name;
+    private String address;
+    private String phoneNumber;
+    private String gender;
+    private String diagnosis;
+    private int age;
+    private int id;
 
     public Patient(String name, int age, String gender, String address, String phoneNumber, String diagnosis, int id) {
         this.name = name;
