@@ -1,3 +1,14 @@
+/**
+ * HelloController.java
+ * Controller class for the Hospital Management System GUI.
+ *
+ * This class handles user interaction with the GUI defined in hello-view.fxml.
+ * It includes logic for managing patients, staff, appointments, doctors, billing, and inventory.
+ *
+ * Authors: Josef Yee, Anneth Maziku, Revathi Mudimela
+ * Course: CPSC 233 Final Project
+ */
+
 package ca.ucalgary.finalprojectgui;
 
 import Data.Billing;
@@ -120,6 +131,8 @@ public class HelloController {
         visiblePane.setVisible(true);
     }
 
+
+    // Switch the panelS and controls visibility to view
     @FXML
     public void showPatientsPanel() {
         showMainUI();
@@ -913,10 +926,18 @@ public class HelloController {
             }
         }
     }
+
+    /**
+     * Called from HelloApplication.java to display a message on startup.
+     */
     public void setStatus(String message, boolean success) {
         statusLabel.setText(message);
         statusLabel.setStyle(success ? "-fx-text-fill: green;" : "-fx-text-fill: red;");
     }
+
+    /**
+     * Called from HelloApplication.java after loading from CSV
+     */
     public void setCurrentSaveFile(File file) {
         this.currentSaveFile = file;
     }

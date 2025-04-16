@@ -1,3 +1,16 @@
+/**
+ * HelloController.java
+ * Controller class for the Hospital Management System GUI.
+ *
+ * This class handles user interaction with the GUI defined in hello-view.fxml.
+ * It includes logic for managing patients, staff, appointments, doctors, billing, and inventory.
+ *
+ * Authors: Josef Yee, Anneth Maziku, Revathi Mudimela
+ * Course: CPSC 233 Final Project
+ */
+
+
+
 package ca.ucalgary.finalprojectgui;
 
 import Data.Data;
