@@ -266,9 +266,8 @@ public class Data {
             inventory.put(medicine, currentAmount + amount);
             return false; // Returning false to indicate an update
         } else {
-            // Add new inventory item
-            inventory.put(medicine, amount);
-            return true; // Returning true to indicate a new addition
+            inventory.put(medicine, amount); // Add new item
+            return true; // Added new item
         }
     }
 
