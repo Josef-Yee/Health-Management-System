@@ -1,5 +1,7 @@
 package Data;
 
+import java.util.Objects;
+
 public class Inventory {
 
     private String medicine;

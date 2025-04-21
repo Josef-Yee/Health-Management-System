@@ -259,6 +259,129 @@ public class Data {
         }
     }
 
+    public static void saveEverythingToCSV(File file) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(file))) {
+
+            // Patients
+            for (Patient p : patientsID.values()) {
+                writer.write("PATIENT," + p.getId() + "," + p.getName() + "," + p.getAge() + "," +
+                        p.getGender() + "," + p.getAddress() + "," + p.getPhoneNumber() + "," +
+                        p.getDiagnosis() + "\n");
+            }
+
+            // Staff
+            for (Staff s : staffMap.values()) {
+                writer.write("STAFF," + s.getId() + "," + s.getName() + "," + s.getRole() + "\n");
+            }
+
+            // Doctors
+            for (Doctor d : doctorMap.values()) {
+                writer.write("DOCTOR," + d.getId() + "," + d.getName() + "," + d.getSpecialization() + "\n");
+            }
+
+            // Appointments
+            for (Appointment a : appointments.values()) {
+                writer.write("APPOINTMENT," + a.getAppointmentId() + "," + a.getDoctorId() + "," +
+                        a.getPatientName() + "," + a.getDateTime() + "\n");
+            }
+
+            // Billing
+            for (Billing b : billsID.values()) {
+                writer.write("BILLING," + b.getId() + "," + b.getCost() + "," + b.billPaid() + "\n");
+            }
+
+            System.out.println("All data saved to CSV: " + file.getName());
+
+        } catch (IOException e) {
+            System.out.println("Error saving data: " + e.getMessage());
+        }
+    }
+
+    public static void loadEverythingFromCSV(File file) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] parts = line.split(",", -1);
+                if (parts.length == 0) continue;
+
+                String type = parts[0];
+
+                switch (type) {
+                    case "PATIENT":
+                        if (parts.length >= 8) {
+                            int id = Integer.parseInt(parts[1]);
+                            String name = parts[2];
+                            int age = Integer.parseInt(parts[3]);
+                            String gender = parts[4];
+                            String address = parts[5];
+                            String phone = parts[6];
+                            String diagnosis = parts[7];
+                            Patient patient = new Patient(name, age, gender, address, phone, diagnosis, id);
+                            patientsID.put(id, patient);
+                            patients.add(patient);
+                            patientIdCounter = Math.max(patientIdCounter, id + 1);
+                        }
+                        break;
+
+                    case "STAFF":
+                        if (parts.length >= 4) {
+                            int id = Integer.parseInt(parts[1]);
+                            String name = parts[2];
+                            String role = parts[3];
+                            Staff staff = new Staff(name, role, id);
+                            storeStaff(staff);
+                            staffIdCounter = Math.max(staffIdCounter, id + 1);
+                        }
+                        break;
+
+                    case "DOCTOR":
+                        if (parts.length >= 4) {
+                            int id = Integer.parseInt(parts[1]);
+                            String name = parts[2];
+                            String specialization = parts[3];
+
+                            Staff staff = staffMap.get(id);
+                            if (staff == null) {
+                                staff = new Staff(name, "Doctor", id);
+                                storeStaff(staff);
+                            }
+                            storeDoctor(new Doctor(staff, specialization));
+                        }
+                        break;
+
+                    case "APPOINTMENT":
+                        if (parts.length >= 5) {
+                            int id = Integer.parseInt(parts[1]);
+                            int doctorId = Integer.parseInt(parts[2]);
+                            String patientName = parts[3];
+                            String dateTime = parts[4];
+                            Appointment appointment = new Appointment(id, doctorId, patientName, dateTime);
+                            appointments.put(id, appointment);
+                            appointmentIdCounter = Math.max(appointmentIdCounter, id + 1);
+                        }
+                        break;
+
+                    case "BILLING":
+                        if (parts.length >= 4) {
+                            int id = Integer.parseInt(parts[1]);
+                            double amount = Double.parseDouble(parts[2]);
+                            boolean paid = Boolean.parseBoolean(parts[3]);
+                            Billing billing = new Billing(id, amount, paid);
+                            billsID.put(id, billing);
+                            billings.add(billing);
+                        }
+                        break;
+                }
+            }
+
+            System.out.println("All data loaded from CSV: " + file.getName());
+
+        } catch (IOException | NumberFormatException e) {
+            System.out.println("Error loading data: " + e.getMessage());
+        }
+    }
+
+
 
 
 }

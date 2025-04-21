@@ -14,8 +14,13 @@ import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
+import javafx.stage.FileChooser;
+
+import java.io.File;
 
 public class HelloController {
+
+    private File currentSaveFile;
 
     @FXML private AnchorPane welcomePane;
     @FXML private HBox mainContentBox;
@@ -76,9 +81,8 @@ public class HelloController {
     @FXML private TextField staffNameField;
     @FXML private TextField staffRoleField;
 
-
-
-
+    @FXML private TextField inventoryMedicineField;
+    @FXML private TextField inventoryQuantityField;
 
 
     private void showMainUI() {
@@ -849,14 +853,158 @@ public class HelloController {
         }
     }
 
+    @FXML
+    private void handleLoadAllCSV() {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Load All Data");
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("CSV Files", "*.csv"));
 
+        File file = fileChooser.showOpenDialog(statusLabel.getScene().getWindow());
+        if (file != null) {
+            try {
+                Data.loadEverythingFromCSV(file);
+                currentSaveFile = file;
+                statusLabel.setText("Data loaded successfully!");
+            } catch (Exception e) {
+                statusLabel.setText("Error loading data.");
+            }
+        }
+    }
+    @FXML
+    private void handleSave() {
+        if (currentSaveFile == null) {
+            handleSaveAllCSV();
+        } else {
+            Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
+            confirm.setHeaderText("Overwrite " + currentSaveFile.getName() + "?");
+            confirm.setContentText("Do you want to save changes to this file?");
+            confirm.showAndWait();
 
+            if (confirm.getResult() == ButtonType.OK) {
+                Data.saveEverythingToCSV(currentSaveFile);
+                statusLabel.setStyle("-fx-text-fill: green;");
+                statusLabel.setText("Saved to: " + currentSaveFile.getName());
+            } else {
+                statusLabel.setStyle("-fx-text-fill: black;");
+                statusLabel.setText("Save cancelled.");
+            }
+        }
+    }
 
+    @FXML
+    private void handleSaveAllCSV() {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Save All Data");
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("CSV Files", "*.csv"));
 
+        File file = fileChooser.showSaveDialog(statusLabel.getScene().getWindow());
+        if (file != null) {
+            try {
+                Data.saveEverythingToCSV(file);
+                currentSaveFile = file;
+                statusLabel.setText("All data saved successfully!");
+            } catch (Exception e) {
+                statusLabel.setText("Error saving data.");
+            }
+        }
+    }
 
+    /**
+     * Called from HelloApplication.java to display a message on startup.
+     */
+    public void setStatus(String message, boolean success) {
+        statusLabel.setText(message);
+        statusLabel.setStyle(success ? "-fx-text-fill: green;" : "-fx-text-fill: red;");
+    }
 
+    /**
+     * Called from HelloApplication.java after loading from CSV
+     */
+    public void setCurrentSaveFile(File file) {
+        this.currentSaveFile = file;
+    }
 
+    @FXML
+    private void handleAddInventory() {
+        String name = inventoryMedicineField.getText();
+        try {
+            int quantity = Integer.parseInt(inventoryQuantityField.getText());
+            Data.storeInventory(name, quantity);
+            statusLabel.setText("Medicine added: " + name);
+            statusLabel.setStyle("-fx-text-fill: green;");
+        } catch (NumberFormatException e) {
+            statusLabel.setText("Invalid quantity.");
+            statusLabel.setStyle("-fx-text-fill: red;");
+        }
+    }
 
+    @FXML
+    private void handleUpdateInventory() {
+        String name = inventoryMedicineField.getText();
+        try {
+            int quantity = Integer.parseInt(inventoryQuantityField.getText());
+            if (Data.inventoryExists(name)) {
+                Data.storeInventory(name, quantity);
+                statusLabel.setText("Inventory updated.");
+                statusLabel.setStyle("-fx-text-fill: green;");
+            } else {
+                statusLabel.setText("Medicine not found.");
+                statusLabel.setStyle("-fx-text-fill: red;");
+            }
+        } catch (NumberFormatException e) {
+            statusLabel.setText("Invalid quantity.");
+            statusLabel.setStyle("-fx-text-fill: red;");
+        }
+    }
+
+    @FXML
+    private void handleRemoveInventory() {
+        String name = inventoryMedicineField.getText();
+        if (Data.inventoryExists(name)) {
+            Data.removeInventory(name);
+            statusLabel.setText("Removed " + name + " from inventory.");
+            statusLabel.setStyle("-fx-text-fill: green;");
+        } else {
+            statusLabel.setText("Medicine not found.");
+            statusLabel.setStyle("-fx-text-fill: red;");
+        }
+    }
+
+    @FXML
+    private void handleViewAllInventory() {
+        StringBuilder sb = new StringBuilder("Inventory List:\n\n");
+        if (Data.inventory.isEmpty()) {
+            sb.append("No inventory items.");
+        } else {
+            for (String med : Data.inventory.keySet()) {
+                sb.append("Medicine: ").append(med)
+                        .append(", Quantity: ").append(Data.getInventory(med))
+                        .append("\n");
+            }
+        }
+        bottomTextArea.setText(sb.toString());
+    }
+    @FXML
+    private void handleClearInventoryFields() {
+        inventoryMedicineField.clear();
+        inventoryQuantityField.clear();
+        bottomTextArea.clear();
+        statusLabel.setText("");
+    }
+    @FXML
+    private void handleLoadMedicineByName() {
+        String name = inventoryMedicineField.getText();
+        if (Data.inventoryExists(name)) {
+            int quantity = Data.getInventory(name);
+            inventoryQuantityField.setText(String.valueOf(quantity));
+            bottomTextArea.setText("Loaded: " + name + " | Quantity: " + quantity);
+            statusLabel.setText("Medicine loaded.");
+            statusLabel.setStyle("-fx-text-fill: green;");
+        } else {
+            statusLabel.setText("Medicine not found.");
+            statusLabel.setStyle("-fx-text-fill: red;");
+        }
+    }
 
 
 

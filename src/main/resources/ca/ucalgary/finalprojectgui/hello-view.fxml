@@ -24,9 +24,9 @@
         <menus>
             <Menu text="File">
                 <items>
-                    <MenuItem text="Load" onAction="#handleLoadAllCSV"/>
-                    <MenuItem text="Save" onAction="#handleSave" />
-                    <MenuItem text="Save as"  onAction="#handleSaveAllCSV"/>
+                    <MenuItem onAction="#handleLoadAllCSV" text="Load" />
+                    <MenuItem onAction="#handleSave" text="Save" />
+                    <MenuItem onAction="#handleSaveAllCSV" text="Save as" />
                     <MenuItem onAction="#exitApp" text="Exit" />
                 </items>
             </Menu>
@@ -54,17 +54,17 @@
             <StackPane fx:id="controlPanelStack" prefHeight="49.0" prefWidth="274.0">
                 <AnchorPane fx:id="patientControls" visible="false">
                     <VBox spacing="10.0">
-                        <Button prefHeight="25.0" prefWidth="109.0" text="Add Patient" onAction="#handleAddPatient" />
-                        <Button prefHeight="25.0" prefWidth="109.0" text="View Patients" onAction="#handleViewAllPatients" />
-                        <Button prefHeight="25.0" prefWidth="109.0" text="Remove Patient" onAction="#handleRemovePatient" />
+                        <Button onAction="#handleAddPatient" prefHeight="25.0" prefWidth="109.0" text="Add Patient" />
+                        <Button onAction="#handleViewAllPatients" prefHeight="25.0" prefWidth="109.0" text="View Patients" />
+                        <Button onAction="#handleRemovePatient" prefHeight="25.0" prefWidth="109.0" text="Remove Patient" />
 
                     </VBox>
                 </AnchorPane>
                 <AnchorPane fx:id="pharmacyControls" visible="false">
                     <VBox spacing="10.0">
-                        <Button text="Add Medicine" />
-                        <Button text="Check Stock" />
-                        <Button text="Issue Prescription" />
+                        <Button onAction="#handleAddInventory" prefHeight="25.0" prefWidth="112.0" text="Add Medicine" />
+                        <Button onAction="#handleRemoveInventory" prefHeight="25.0" prefWidth="113.0" text="Remove Medicine" />
+                        <Button onAction="#handleViewAllInventory" prefHeight="25.0" prefWidth="113.0" text="View All" />
                     </VBox>
                 </AnchorPane>
                 <AnchorPane fx:id="doctorControls" visible="false">
@@ -254,7 +254,7 @@
                         <Label style="-fx-font-weight: bold; -fx-font-size: 14;" text="Patient Management" />
                         <HBox spacing="10">
                             <TextField fx:id="patientIdField" promptText="Enter Patient ID (for lookup)" />
-                            <Button  text="Load Patient" onAction="#handleLoadPatientById" />
+                            <Button onAction="#handleLoadPatientById" text="Load Patient" />
                         </HBox>
                         <TextField fx:id="patientNameField" promptText="Name" />
                         <TextField fx:id="patientAgeField" promptText="Age" />
@@ -263,19 +263,28 @@
                         <TextField fx:id="patientPhoneField" promptText="Phone Number" />
                         <TextField fx:id="patientDiagnosisField" promptText="Diagnosis" />
                         <HBox spacing="10">
-                            <Button  text="Update Patient" onAction="#handleUpdatePatient" />
-                            <Button  text="Clear Fields"  onAction="#handleClearPatientFields" />
+                            <Button onAction="#handleUpdatePatient" text="Update Patient" />
+                            <Button onAction="#handleClearPatientFields" text="Clear Fields" />
                         </HBox>
                     </VBox>
                 </AnchorPane>
                 <AnchorPane fx:id="pharmacyPanel" visible="false">
-                    <Label layoutX="10.0" layoutY="10.0" text="Pharmacy Panel Content" />
+                    <VBox layoutX="14.0" layoutY="14.0" spacing="10">
+                        <Label style="-fx-font-weight: bold;" text="Manage Inventory" />
+                        <TextField fx:id="inventoryMedicineField" prefHeight="25.0" prefWidth="278.0" promptText="Name" />
+                        <TextField fx:id="inventoryQuantityField" prefHeight="25.0" prefWidth="228.0" promptText="Quantity" />
+                        <HBox spacing="10">
+                            <Button onAction="#handleUpdateInventory" text="Update Quantity" />
+                            <Button onAction="#handleClearInventoryFields" text="Clear Fields" />
+                            <Button onAction="#handleLoadMedicineByName" text="Load Medicine" />
+                        </HBox>
+                    </VBox>
                 </AnchorPane>
                 <AnchorPane fx:id="doctorsPanel" visible="false">
                     <VBox layoutX="10.0" layoutY="10.0" spacing="10.0">
                         <Label style="-fx-font-weight: bold;" text="Doctor Details" />
                         <TextField fx:id="doctorIdField" promptText="Doctor/Staff ID" />
-                        <TextField fx:id="doctorNameField" editable="false" promptText="Name" />
+                        <TextField fx:id="doctorNameField" promptText="Name" />
                         <TextField fx:id="doctorSpecializationField" promptText="Specialization" />
                         <HBox spacing="10">
                             <Button onAction="#handleLoadDoctorById" text="Load Doctor" />
