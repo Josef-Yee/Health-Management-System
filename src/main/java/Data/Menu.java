@@ -12,8 +12,7 @@ import static java.lang.Integer.parseInt;
 
 public class Menu {
 
-    private static File staffSaveFile;
-    private static File doctorSaveFile;
+    private static File saveFile;
 
     private static final Scanner scanner = new Scanner(System.in);
     private static final ArrayList<String> options = new ArrayList<>();
@@ -51,10 +50,9 @@ public class Menu {
     /**
      * Displays the Menu system and handles user input (JY)
      */
-    public static void menuPrint(File staffFile, File doctorFile) {
+    public static void menuPrint(File File) {
 
-        staffSaveFile = staffFile;
-        doctorSaveFile = doctorFile;
+        saveFile = File;
         //prints out the Menu and asks the user for an input. (JY)
         System.out.println(optMessage);
         String choice = scanner.nextLine();
@@ -645,9 +643,7 @@ public class Menu {
         }
     }
     private static void saveDetails() {
-        Data.saveStaffToFile(staffSaveFile);
-        Data.saveDoctorsToFile(doctorSaveFile);
-
+        Data.saveEverythingToCSV(saveFile);
     }
 
 }
