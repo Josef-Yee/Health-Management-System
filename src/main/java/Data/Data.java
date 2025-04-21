@@ -290,6 +290,13 @@ public class Data {
                 writer.write("BILLING," + b.getId() + "," + b.getCost() + "," + b.billPaid() + "\n");
             }
 
+            //Inventory
+            for (String medicine : inventory.keySet()) {
+                int quantity = inventory.get(medicine);
+                writer.write("INVENTORY," + medicine + "," +quantity );
+                writer.newLine();
+            }
+
             System.out.println("All data saved to CSV: " + file.getName());
 
         } catch (IOException e) {
@@ -371,6 +378,15 @@ public class Data {
                             billings.add(billing);
                         }
                         break;
+
+                    case "INVENTORY":
+                        if (parts.length >= 3) {
+                            String name = parts[1];
+                            int quantity = Integer.parseInt(parts[2]);
+                            storeInventory(name,quantity);
+                        }
+                        break;
+
                 }
             }
 

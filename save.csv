@@ -1,0 +1,16 @@
+PATIENT,1,John Smith,30,Male,123 Main St,555-1234,Flu
+PATIENT,2,Jane Doe,25,Female,456 Elm St,555-5678,Cold
+STAFF,1,Nancy,Admin
+STAFF,2,Steve,Nurse
+STAFF,3,Dr. House,Doctor
+STAFF,4,Dr. Grey,Doctor
+DOCTOR,3,Dr. House,Diagnostics
+DOCTOR,4,Dr. Grey,Surgeon
+APPOINTMENT,1,3,John Smith,2025-04-20 02:30PM
+APPOINTMENT,2,4,John Doe,2025-04-20 10:00AM
+BILLING,1,200.0,true
+BILLING,2,350.0,false
+INVENTORY,Paracetamol,500
+INVENTORY,Panadol,400
+INVENTORY,Tylenol,600
+INVENTORY,Azuma,100
