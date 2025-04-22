@@ -156,6 +156,7 @@ public class Data {
     }
 
 
+    // Saves all application data into a CSV file, starting with their data type then with their details,
     public static void saveEverythingToCSV(File file) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(file))) {
 
@@ -194,6 +195,7 @@ public class Data {
                 writer.newLine();
             }
 
+            //Show that the details were successfully saved.
             System.out.println("All data saved to CSV: " + file.getName());
 
         } catch (IOException e) {
@@ -201,6 +203,7 @@ public class Data {
         }
     }
 
+    // Loads all application data from a CSV fil
     public static void loadEverythingFromCSV(File file) {
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             String line;
@@ -208,10 +211,11 @@ public class Data {
                 String[] parts = line.split(",", -1);
                 if (parts.length == 0) continue;
 
-                String type = parts[0];
+                String type = parts[0]; // Identify the record type (e.g. PATIENT, STAFF)
 
                 switch (type) {
                     case "PATIENT":
+                        // Load staff data and add to the map
                         if (parts.length >= 8) {
                             int id = Integer.parseInt(parts[1]);
                             String name = parts[2];
@@ -228,6 +232,7 @@ public class Data {
                         break;
 
                     case "STAFF":
+                        // Load staff data and add to the map
                         if (parts.length >= 4) {
                             int id = Integer.parseInt(parts[1]);
                             String name = parts[2];
@@ -239,6 +244,7 @@ public class Data {
                         break;
 
                     case "DOCTOR":
+                        // Load doctor data, ensure related staff exists
                         if (parts.length >= 4) {
                             int id = Integer.parseInt(parts[1]);
                             String name = parts[2];
@@ -254,6 +260,7 @@ public class Data {
                         break;
 
                     case "APPOINTMENT":
+                        // Load appointment data
                         if (parts.length >= 5) {
                             int id = Integer.parseInt(parts[1]);
                             int doctorId = Integer.parseInt(parts[2]);
@@ -266,6 +273,7 @@ public class Data {
                         break;
 
                     case "BILLING":
+                        // Load billing data
                         if (parts.length >= 4) {
                             int id = Integer.parseInt(parts[1]);
                             double amount = Double.parseDouble(parts[2]);
@@ -277,6 +285,7 @@ public class Data {
                         break;
 
                     case "INVENTORY":
+                        // Load inventory data
                         if (parts.length >= 3) {
                             String name = parts[1];
                             int quantity = Integer.parseInt(parts[2]);

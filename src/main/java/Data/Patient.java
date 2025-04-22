@@ -45,25 +45,6 @@ public class Patient {
         return diagnosis;
     }
 
-    // CSV helper method to convert object to CSV format
-    public String toCSV() {
-        return String.join(",", name, String.valueOf(age), gender, address, phoneNumber, diagnosis, String.valueOf(id));
-    }
-
-    // CSV helper method to create Patient object from CSV line
-    public static Patient fromCSV(String csvLine) {
-        String[] parts = csvLine.split(",");
-        if (parts.length != 7) throw new IllegalArgumentException("Invalid CSV format for Patient.");
-        return new Patient(
-                parts[0],
-                Integer.parseInt(parts[1]),
-                parts[2],
-                parts[3],
-                parts[4],
-                parts[5],
-                Integer.parseInt(parts[6])
-        );
-    }
 
     @Override
     public String toString() {
