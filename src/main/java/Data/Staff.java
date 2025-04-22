@@ -1,5 +1,6 @@
 package Data;
 
+
 public class Staff implements Comparable<Staff> {
 
     private String name, role;
@@ -29,6 +30,7 @@ public class Staff implements Comparable<Staff> {
                 '}';
     }
 
+    //Organizes the list based on roles then the names alphabetical order.
     @Override
     public int compareTo(Staff other) {
         int roleCompare = this.getRole().compareToIgnoreCase(other.getRole());
