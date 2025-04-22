@@ -624,7 +624,10 @@ public class HelloController {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Hospital Management System");
         alert.setHeaderText("Message");
-        alert.setContentText("Authors: Josef Yee, Anneth Maziku, Revathi Mudimela.\nEmails: josef.yee@ucalgary.ca, anneth.maziku@ucalgary.ca, revathi.mudimela@ucalgary.ca ");
+        alert.setContentText("This Hospital Management System helps store and track data related to patients, doctors, " +
+                "staff, appointments, billing, and inventory.\n\n" +
+                "Authors: Josef Yee, Anneth Maziku, Revathi Mudimela.\n" +
+                "Emails: josef.yee@ucalgary.ca, anneth.maziku@ucalgary.ca, revathi.mudimela@ucalgary.ca ");
         alert.show();
     }
 
