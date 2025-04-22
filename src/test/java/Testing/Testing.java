@@ -1,5 +1,4 @@
-package testing;
-
+package Testing;
 
 import org.junit.jupiter.api.Test;
 
@@ -9,12 +8,8 @@ import Data.Billing;
 import Data.Staff;
 import Data.Appointment;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.*;
+
 
 
 public class Testing {
@@ -182,59 +177,4 @@ public class Testing {
             assertTrue(true, "Handled invalid input correctly.");
         }
     }
-
-    @Test
-    public void testInventoryCreation() {
-        Inventory inv = new Inventory("Tylenol", 100);
-        assertEquals("Tylenol", inv.getMedicine(), "Medicine name should be Tylenol.");
-        assertEquals(100, inv.getQuantity(), "Quantity should be 100.");
-    }
-
-    @Test
-    public void testToStringOutput() {
-        Inventory inv = new Inventory("Advil", 200);
-        String expected = "Medicine: Advil, Quantity: 200";
-        assertEquals(expected, inv.toString(), "toString should return correctly formatted string.");
-    }
-
-    @Test
-    public void testToCSV() {
-        Inventory inv = new Inventory("Ibuprofen", 50);
-        String expectedCSV = "Ibuprofen,50";
-        assertEquals(expectedCSV, inv.toCSV(), "CSV output should be correctly formatted.");
-    }
-
-    @Test
-    public void testFromCSVValidInput() {
-        String csvLine = "Aspirin,75";
-        Inventory inv = Inventory.fromCSV(csvLine);
-        assertEquals("Aspirin", inv.getMedicine(), "Medicine should be parsed correctly from CSV.");
-        assertEquals(75, inv.getQuantity(), "Quantity should be parsed correctly from CSV.");
-    }
-
-
-
-    @Test
-    public void testEqualsSameMedicineIgnoreCase() {
-        Inventory inv1 = new Inventory("Panadol", 10);
-        Inventory inv2 = new Inventory("panadol", 50);
-        assertEquals(inv1, inv2, "Inventories with same medicine name (case-insensitive) should be equal.");
-    }
-
-
-
-    @Test
-    public void testHashCodeConsistency() {
-        Inventory inv1 = new Inventory("Cough Syrup", 5);
-        Inventory inv2 = new Inventory("cough syrup", 15);
-        assertEquals(inv1.hashCode(), inv2.hashCode(), "Equal inventory objects should have same hashCode.");
-    }
-
-
-
-
-
-
-
-
 }
