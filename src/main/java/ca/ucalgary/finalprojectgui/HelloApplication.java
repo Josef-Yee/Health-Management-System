@@ -1,13 +1,23 @@
 /**
- * HelloController.java
- * Controller class for the Hospital Management System GUI.
+ * HelloApplication.java
  *
- * This class handles user interaction with the GUI defined in hello-view.fxml.
- * It includes logic for managing patients, staff, appointments, doctors, billing, and inventory.
+ * Main application class for the Hospital Management System GUI.
+ *
+ * This class is responsible for launching the JavaFX application and initializing the
+ * user interface defined in hello-view.fxml. It handles the loading of optional CSV
+ * data at startup and sets up the main scene for user interaction.
+ *
+ * Functional areas supported include:
+ * - Patient management
+ * - Staff and doctor records
+ * - Appointment scheduling
+ * - Billing processing
+ * - Inventory tracking
  *
  * Authors: Josef Yee, Anneth Maziku, Revathi Mudimela
- * Course: CPSC 233 Final Project
+ * Course: CPSC 233 – Final Project
  */
+
 
 
 

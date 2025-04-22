@@ -1,3 +1,21 @@
+/**
+ * Main.java
+ *
+ * Entry point for the Hospital Management System (console-based version).
+ *
+ * This class checks for a CSV file argument provided at launch.
+ * If found, it loads all data from the file into memory using the Data class.
+ * It then launches the text-based menu interface.
+ *
+ * If no file is provided, the program still runs with an empty data set.
+ *
+ * Package: Data
+ *
+ * Author(s): Josef Yee, Anneth Maziku, Revathi Mudimela
+ * Course: CPSC 233 – Final Project
+ */
+
+
 package Data;
 
 import java.io.File;

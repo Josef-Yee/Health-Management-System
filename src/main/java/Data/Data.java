@@ -1,3 +1,19 @@
+/**
+ * Data.java
+ *
+ * This class acts as a centralized data manager for the Hospital Management System.
+ * It handles the creation, storage, and retrieval of application data including:
+ * patients, staff, doctors, appointments, billing records, and inventory.
+ *
+ * It uses static structures like HashMaps and ArrayLists to maintain data,
+ * supports basic CRUD operations, and includes functionality to load/save data
+ * to and from CSV files for persistence.
+ *
+ * Authors: Josef Yee, Anneth Maziku, Revathi Mudimela
+ * Course: CPSC 233 – Final Project
+ */
+
+
 package Data;
 
 import java.io.*;

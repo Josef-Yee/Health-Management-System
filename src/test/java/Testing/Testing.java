@@ -1,3 +1,21 @@
+/**
+ * Testing.java
+ *
+ * This class contains unit tests for the Hospital Management System.
+ * It uses JUnit 5 to test core functionalities in the Data class such as:
+ * - Billing creation and updates
+ * - Patient and staff management
+ * - Appointment scheduling
+ * - Inventory management
+ *
+ * The tests verify that data is correctly added, updated, removed, and retrieved.
+ * They help ensure reliability and correctness of business logic through automated validation.
+ *
+ * Authors: Josef Yee, Anneth Maziku, Revathi Mudimela
+ * Course: CPSC 233 – Final Project
+ */
+
+
 package Testing;
 
 import org.junit.jupiter.api.Test;

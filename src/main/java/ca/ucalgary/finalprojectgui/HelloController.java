@@ -1,3 +1,15 @@
+/**
+ * HelloController.java
+ * Controller class for the Hospital Management System GUI.
+ *
+ * This class handles user interaction with the GUI defined in hello-view.fxml.
+ * It includes logic for managing patients, staff, appointments, doctors, billing, and inventory.
+ *
+ * Authors: Josef Yee, Anneth Maziku, Revathi Mudimela
+ * Course: CPSC 233 Final Project
+ */
+
+
 package ca.ucalgary.finalprojectgui;
 
 import Data.Billing;
@@ -89,6 +101,10 @@ public class HelloController {
         mainContentBox.setVisible(true);
     }
 
+    /**
+     * Hides all control panels, then shows the specified one.
+     * @param visiblePane The AnchorPane (control panel) to show.
+     */
     private void showControlPanel(AnchorPane visiblePane) {
         patientControls.setVisible(false);
         pharmacyControls.setVisible(false);
@@ -105,6 +121,10 @@ public class HelloController {
         visiblePane.setVisible(true);
     }
 
+    /**
+     * Hides all central panels (main content display areas), then shows the one requested.
+     * @param visiblePane The AnchorPane (central display panel) to show.
+     */
     private void showCentralPanel(AnchorPane visiblePane) {
         patientsPanel.setVisible(false);
         pharmacyPanel.setVisible(false);
@@ -115,6 +135,10 @@ public class HelloController {
         visiblePane.setVisible(true);
     }
 
+    /**
+     * Handles display logic when the user selects the Patients section.
+     * Shows patient-related controls and content.
+     */
     @FXML
     public void showPatientsPanel() {
         showMainUI();
@@ -122,6 +146,9 @@ public class HelloController {
         showCentralPanel(patientsPanel);
     }
 
+    /**
+     * Displays the Pharmacy panel and related controls.
+     */
     @FXML
     public void showPharmacyPanel() {
         showMainUI();
@@ -129,6 +156,9 @@ public class HelloController {
         showCentralPanel(pharmacyPanel);
     }
 
+    /**
+     * Displays the Doctors panel and related controls.
+     */
     @FXML
     public void showDoctorsPanel() {
         showMainUI();
@@ -136,6 +166,9 @@ public class HelloController {
         showCentralPanel(doctorsPanel);
     }
 
+    /**
+     * Displays the Appointments panel and related controls.
+     */
     @FXML
     public void showAppointmentsPanel() {
         showMainUI();
@@ -143,6 +176,9 @@ public class HelloController {
         showCentralPanel(appointmentsPanel);
     }
 
+    /**
+     * Displays the Billing panel and related controls.
+     */
     @FXML
     public void showBillingPanel() {
         showMainUI();
@@ -150,6 +186,9 @@ public class HelloController {
         showCentralPanel(billingPanel);
     }
 
+    /**
+     * Displays the Hospital Staff panel and related controls.
+     */
     @FXML
     public void showHospitalStaffPanel(){
         showMainUI();
@@ -159,64 +198,88 @@ public class HelloController {
 
 
 
+    /**
+     * Displays the UI for adding a new bill.
+     */
     @FXML
     public void showAddBillingPanel() {
         showMainUI();
         showControlPanel(addBillingControls);
     }
+
+    /**
+     * Displays the UI for viewing all bills.
+     */
     @FXML
     public void showViewBillsPanel() {
         showMainUI();
         showControlPanel(viewBillingControls);
     }
+
+    /**
+     * Displays the UI for removing bills.
+     */
     @FXML
     public void showRemoveBillsPanel() {
         showMainUI();
         showControlPanel(removeBillingControls);
     }
-    @FXML
-    public void showAddAppointmentsPanel() {
-        showMainUI();
-        showControlPanel(addAppointmentControls);
-    }
-    @FXML
-    public void showViewAppointmentsPanel() {
-        showMainUI();
-        showControlPanel(viewAppointmentControls);
-    }
-    @FXML
-    public void showCancelAppointmentsPanel() {
-        showMainUI();
-        showControlPanel(cancelAppointmentControls);
-    }
+
     @FXML
     void appointmentBackButton(ActionEvent event) {
         showMainUI();
         showControlPanel(appointmentControls);
         showCentralPanel(appointmentsPanel);
     }
+
+    /**
+     * Navigates back to the main billing panel.
+     */
     @FXML
     void billingBackButton(ActionEvent event) {
         showMainUI();
         showControlPanel(billingControls);
         showCentralPanel(billingPanel);
     }
+
+
+
+    /**
+     *Clears all input fields related to appointments
+     */
+    @FXML
+    private void handleClearAppointmentFields() {
+        appointmentIdField.clear();
+        appointmentDoctorIdField.clear();
+        appointmentPatientNameField.clear();
+        appointmentDateTimeField.clear();
+        bottomTextArea.clear();
+        statusLabel.setText("");// Reset status label
+    }
+
+    /**
+     * Adds a new patient based on the text inputs
+     */
     @FXML
     void addAppointment(ActionEvent event) {
         try {
             String name = addAppointmentName.getText();
             int doctorID = Integer.parseInt(addDoctorId.getText());
             String dateAndTime = addDateandTime.getText();
-// Check doctor exists
+
+            // Check doctor exists
             if (!Data.doctorMap.containsKey(doctorID)) {
                 showMessage("Doctor ID not found.", false );
             }
-// Check for time conflict
+
+            // Check for time conflict
             for (Appointment appointment : Data.getAllAppointments()) {
                 if (appointment.getDoctorId() == doctorID && appointment.getDateTime().equalsIgnoreCase(dateAndTime)) {
                     bottomTextArea.appendText("This doctor already has an appointment at this time.");
                 }
             }
+
+            // Generate new appointment ID and store the appointment
             Appointment appointment = new Appointment(Data.appointmentIdCounter, doctorID, name, dateAndTime);
             Data.storeAppointment(appointment);
             bottomTextArea.clear();
@@ -225,6 +288,10 @@ public class HelloController {
             throw new RuntimeException(e);
         }
     }
+
+    /**
+     * Displays all appointments in the bottom text area
+     */
     @FXML
     void viewAllAppointments(ActionEvent event) {
         bottomTextArea.clear();
@@ -237,6 +304,9 @@ public class HelloController {
         }
     }
 
+    /**
+     *Loads a specific appointment by ID
+     */
     @FXML
     void viewAppointment(ActionEvent event) {
         try {
@@ -253,6 +323,10 @@ public class HelloController {
             showMessage("Please enter a valid ID.", false );
         }
     }
+
+    /**
+     *Removes an appointment using its ID
+     */
     @FXML
     void removeAppointment(ActionEvent event) {
         try {
@@ -268,6 +342,170 @@ public class HelloController {
             showMessage("Invalid Input", false);
         }
     }
+
+    /**
+     *Adds a new appointment with input values
+     */
+    @FXML
+    private void handleAddAppointment() {
+        try {
+            int doctorId = Integer.parseInt(appointmentDoctorIdField.getText());
+            String patientName = appointmentPatientNameField.getText();
+            String dateTime = appointmentDateTimeField.getText();
+
+            // Check if the doctor exists
+            if (!Data.doctorMap.containsKey(doctorId)) {
+                statusLabel.setText("Doctor ID not found.");
+                statusLabel.setStyle("-fx-text-fill: red;");
+                return;
+            }
+
+            // Check if the doctor already has an appointment at this time
+            for (Appointment appointment : Data.getAllAppointments()) {
+                if (appointment.getDoctorId() == doctorId && appointment.getDateTime().equalsIgnoreCase(dateTime)) {
+                    statusLabel.setText("Conflict: Doctor already has an appointment at this time.");
+                    statusLabel.setStyle("-fx-text-fill: red;");
+                    return;
+                }
+            }
+
+            // Generate new appointment ID
+            int id = Data.appointmentIdCounter++;
+
+            // Create and store the appointment
+            Appointment appointment = new Appointment(id, doctorId, patientName, dateTime);
+            Data.storeAppointment(appointment);
+
+            // Update UI
+            statusLabel.setText("Appointment added with ID: " + id);
+            statusLabel.setStyle("-fx-text-fill: green;");
+            bottomTextArea.setText("New Appointment:\n" + appointment);
+
+            // Clear form
+            handleClearAppointmentFields();
+
+        } catch (Exception e) {
+            statusLabel.setText("Failed to add appointment.");
+            statusLabel.setStyle("-fx-text-fill: red;");
+        }
+    }
+
+    /**
+     *Removes an appointment using its ID
+     */
+    @FXML
+    private void handleRemoveAppointment() {
+        try {
+            int id = Integer.parseInt(appointmentIdField.getText());
+            if (Data.removeAppointment(id)) {
+                // Successfully removed
+                statusLabel.setText("Appointment removed.");
+                statusLabel.setStyle("-fx-text-fill: green;");
+                bottomTextArea.setText("Removed appointment with ID: " + id);
+                handleClearAppointmentFields();
+            } else {
+                // Appointment ID not found
+                statusLabel.setText("Appointment not found.");
+                statusLabel.setStyle("-fx-text-fill: red;");
+            }
+        } catch (NumberFormatException e) {
+            // Invalid ID format
+            statusLabel.setText("Invalid appointment ID.");
+            statusLabel.setStyle("-fx-text-fill: red;");
+        }
+    }
+
+    /**
+     * Displays all appointments in the bottom text area
+     */
+    @FXML
+    private void handleViewAllAppointments() {
+        var all = Data.getAllAppointments();
+
+        if (all.isEmpty()) {
+            statusLabel.setStyle("-fx-text-fill: black;");
+            bottomTextArea.setText("No appointments in system.");
+            statusLabel.setText("No appointments to show.");
+            return;
+        }
+
+        // Build and display the list of appointments
+        StringBuilder sb = new StringBuilder("Appointments:\n\n");
+        for (Appointment a : all) {
+            sb.append(a.toString()).append("\n");
+        }
+
+        bottomTextArea.setText(sb.toString());
+        statusLabel.setStyle("-fx-text-fill: black;");
+        statusLabel.setText("Viewing all appointments.");
+    }
+
+    /**
+     *Loads a specific appointment by ID into input fields
+     */
+    @FXML
+    private void handleLoadAppointmentById() {
+        try {
+            int id = Integer.parseInt(appointmentIdField.getText());
+            Appointment a = Data.getAppointment(id);
+
+            if (a != null) {
+                // Populate fields with appointment data
+                appointmentDoctorIdField.setText(String.valueOf(a.getDoctorId()));
+                appointmentPatientNameField.setText(a.getPatientName());
+                appointmentDateTimeField.setText(a.getDateTime());
+                bottomTextArea.setText("Appointment loaded:\n" + a);
+                statusLabel.setText("Appointment loaded.");
+            } else {
+                // Appointment not found
+                statusLabel.setText("Appointment not found.");
+                statusLabel.setStyle("-fx-text-fill: red;");
+            }
+        } catch (Exception e) {
+            // Invalid or missing input
+            statusLabel.setText("Invalid appointment ID.");
+            statusLabel.setStyle("-fx-text-fill: red;");
+        }
+    }
+
+    /**
+     *Updates an existing appointment with new input values
+     */
+    @FXML
+    private void handleUpdateAppointment() {
+        try {
+            int id = Integer.parseInt(appointmentIdField.getText());
+            int doctorId = Integer.parseInt(appointmentDoctorIdField.getText());
+            String patientName = appointmentPatientNameField.getText();
+            String dateTime = appointmentDateTimeField.getText();
+
+            // If the appointment doesn't exist
+            if (!Data.appointmentExists(id)) {
+                statusLabel.setText("Appointment ID not found.");
+                statusLabel.setStyle("-fx-text-fill: red;");
+                return;
+            }
+
+            // Create and save updated appointment
+            Appointment updated = new Appointment(id, doctorId, patientName, dateTime);
+            Data.storeAppointment(updated);
+
+            // Notify user
+            statusLabel.setText("Appointment updated.");
+            statusLabel.setStyle("-fx-text-fill: green;");
+            bottomTextArea.setText("Updated Appointment:\n" + updated);
+
+        } catch (Exception e) {
+            // Handle input errors
+            statusLabel.setText("Error updating appointment.");
+            statusLabel.setStyle("-fx-text-fill: red;");
+        }
+    }
+
+
+    /**
+     * Adds a new bill to the system.
+     */
     @FXML
     void addBill(ActionEvent event) {
         if (billPaid.isSelected()) {
@@ -308,6 +546,10 @@ public class HelloController {
             }
         }
     }
+
+    /**
+     * Displays all bills stored in the system.
+     */
     @FXML
     void viewAllBills(ActionEvent event) {
         bottomTextArea.clear();
@@ -321,6 +563,10 @@ public class HelloController {
             }
         }
     }
+
+    /**
+     * Looks up a bill by its ID and displays it.
+     */
     @FXML
     void viewIdBill(ActionEvent event) {
         try {
@@ -336,6 +582,11 @@ public class HelloController {
             showMessage("Invalid Input", false);
         }
     }
+
+
+    /**
+     * Removes a bill by its ID.
+     */
     @FXML
     void removeBill(ActionEvent event) {
         bottomTextArea.clear();
@@ -363,6 +614,7 @@ public class HelloController {
             statusLabel.setStyle("-fx-text-fill: red;");
         }
     }
+
 
     /**
      * Shows an "About" popup with author and contact information.
@@ -676,165 +928,6 @@ public class HelloController {
             statusLabel.setText("Invalid ID.");
         }
     }
-
-
-
-    /**
-     *Clears all input fields related to appointments
-     */
-    @FXML
-    private void handleClearAppointmentFields() {
-        appointmentIdField.clear();
-        appointmentDoctorIdField.clear();
-        appointmentPatientNameField.clear();
-        appointmentDateTimeField.clear();
-        bottomTextArea.clear();
-        statusLabel.setText("");// Reset status label
-    }
-
-    /**
-     *Adds a new appointment with input values
-     */
-    @FXML
-    private void handleAddAppointment() {
-        try {
-            int doctorId = Integer.parseInt(appointmentDoctorIdField.getText());
-            String patientName = appointmentPatientNameField.getText();
-            String dateTime = appointmentDateTimeField.getText();
-
-            // Generate new appointment ID
-            int id = Data.appointmentIdCounter++;
-
-            // Create and store the appointment
-            Appointment appointment = new Appointment(id, doctorId, patientName, dateTime);
-            Data.storeAppointment(appointment);
-
-            // Update UI
-            statusLabel.setText("Appointment added with ID: " + id);
-            statusLabel.setStyle("-fx-text-fill: green;");
-            bottomTextArea.setText("New Appointment:\n" + appointment);
-
-            // Clear form
-            handleClearAppointmentFields();
-
-        } catch (Exception e) {
-            statusLabel.setText("Failed to add appointment.");
-            statusLabel.setStyle("-fx-text-fill: red;");
-        }
-    }
-
-    /**
-     *Removes an appointment using its ID
-     */
-    @FXML
-    private void handleRemoveAppointment() {
-        try {
-            int id = Integer.parseInt(appointmentIdField.getText());
-            if (Data.removeAppointment(id)) {
-                // Successfully removed
-                statusLabel.setText("Appointment removed.");
-                statusLabel.setStyle("-fx-text-fill: green;");
-                bottomTextArea.setText("Removed appointment with ID: " + id);
-                handleClearAppointmentFields();
-            } else {
-                // Appointment ID not found
-                statusLabel.setText("Appointment not found.");
-                statusLabel.setStyle("-fx-text-fill: red;");
-            }
-        } catch (NumberFormatException e) {
-            // Invalid ID format
-            statusLabel.setText("Invalid appointment ID.");
-            statusLabel.setStyle("-fx-text-fill: red;");
-        }
-    }
-
-    /**
-     * Displays all appointments in the bottom text area
-     */
-    @FXML
-    private void handleViewAllAppointments() {
-        var all = Data.getAllAppointments();
-
-        if (all.isEmpty()) {
-            statusLabel.setStyle("-fx-text-fill: black;");
-            bottomTextArea.setText("No appointments in system.");
-            statusLabel.setText("No appointments to show.");
-            return;
-        }
-
-        // Build and display the list of appointments
-        StringBuilder sb = new StringBuilder("Appointments:\n\n");
-        for (Appointment a : all) {
-            sb.append(a.toString()).append("\n");
-        }
-
-        bottomTextArea.setText(sb.toString());
-        statusLabel.setStyle("-fx-text-fill: black;");
-        statusLabel.setText("Viewing all appointments.");
-    }
-
-    /**
-     *Loads a specific appointment by ID into input fields
-     */
-    @FXML
-    private void handleLoadAppointmentById() {
-        try {
-            int id = Integer.parseInt(appointmentIdField.getText());
-            Appointment a = Data.getAppointment(id);
-
-            if (a != null) {
-                // Populate fields with appointment data
-                appointmentDoctorIdField.setText(String.valueOf(a.getDoctorId()));
-                appointmentPatientNameField.setText(a.getPatientName());
-                appointmentDateTimeField.setText(a.getDateTime());
-                bottomTextArea.setText("Appointment loaded:\n" + a);
-                statusLabel.setText("Appointment loaded.");
-            } else {
-                // Appointment not found
-                statusLabel.setText("Appointment not found.");
-                statusLabel.setStyle("-fx-text-fill: red;");
-            }
-        } catch (Exception e) {
-            // Invalid or missing input
-            statusLabel.setText("Invalid appointment ID.");
-            statusLabel.setStyle("-fx-text-fill: red;");
-        }
-    }
-
-    /**
-     *Updates an existing appointment with new input values
-     */
-    @FXML
-    private void handleUpdateAppointment() {
-        try {
-            int id = Integer.parseInt(appointmentIdField.getText());
-            int doctorId = Integer.parseInt(appointmentDoctorIdField.getText());
-            String patientName = appointmentPatientNameField.getText();
-            String dateTime = appointmentDateTimeField.getText();
-
-            // If the appointment doesn't exist
-            if (!Data.appointmentExists(id)) {
-                statusLabel.setText("Appointment ID not found.");
-                statusLabel.setStyle("-fx-text-fill: red;");
-                return;
-            }
-
-            // Create and save updated appointment
-            Appointment updated = new Appointment(id, doctorId, patientName, dateTime);
-            Data.storeAppointment(updated);
-
-            // Notify user
-            statusLabel.setText("Appointment updated.");
-            statusLabel.setStyle("-fx-text-fill: green;");
-            bottomTextArea.setText("Updated Appointment:\n" + updated);
-
-        } catch (Exception e) {
-            // Handle input errors
-            statusLabel.setText("Error updating appointment.");
-            statusLabel.setStyle("-fx-text-fill: red;");
-        }
-    }
-
 
     /**
      *Clears all patient input fields and the display area
