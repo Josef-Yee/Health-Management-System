@@ -58,3 +58,13 @@ Billing:
 Hospital Staff:
 
     Function are the same as the others besides billing.
+
+How to run the program (.jar file):
+
+    After packaging your project as `finalprojectgui.jar`, you can run the application from the command line using the following command.
+
+```bash
+java --module-path "C:\Program Files\Java\javafx-sdk-23.0.2\lib" --add-modules javafx.controls,javafx.fxml -jar finalprojectgui.jar
+  
+NOTE: Replace the module path with the correct path to the lib folder of your JavaFX SDK.
+    
